@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "width": 390,
+      "storageBlocked": false,
+      "sixNewDesignImagesWork": true
+    },
+    {
+      "width": 900,
+      "storageBlocked": false,
+      "sixNewDesignImagesWork": true
+    },
+    {
+      "width": 1440,
+      "storageBlocked": false,
+      "sixNewDesignImagesWork": true
+    },
+    {
+      "width": 390,
+      "storageBlocked": true,
+      "sixNewDesignImagesWork": true
+    }
+  ],
+  "previewRedirectRemoved": true,
+  "productionAppAndStylesUnchanged": true,
+  "interactiveDesktopLinkWorks": true,
+  "source": "actual rendered desktop proposal at 1440x1000; lossless capture files"
+}

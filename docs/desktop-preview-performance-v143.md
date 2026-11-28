@@ -4,7 +4,7 @@ The owner now requests a desktop design review and a fix for slow loading, while
 
 ## Review design
 
-Open `/desktop-preview/` from a desktop browser. This activates a tab-scoped preview and opens the real native guide, rather than a second application or an iframe. The original order lifecycle deliberately supports top-level guide documents, so the review uses that same surface. The top review bar switches destinations and its exit button removes the tab flag and reloads the current production route.
+Open `/desktop-preview/` to see actual captures of the proposed design on any device. From a wide desktop window, its interactive-preview button activates a tab-scoped preview and opens the real native guide, rather than a second application or an iframe. The original order lifecycle deliberately supports top-level guide documents, so the review uses that same surface. The top review bar switches destinations and its exit button removes the tab flag and reloads the current production route.
 
 Only an opted-in tab at widths of at least 1000px loads the preview module/style. Normal visits and phone visits do not request these assets. The native application calls an optional review decoration hook after rendering; no navigation/order/controller logic is replaced. Shared source views, catalogue text, prices, telephone numbers, form fields, original routes and WhatsApp messages are unchanged.
 
@@ -31,3 +31,7 @@ A single controlled cold-load comparison (120ms latency,512KiB/s download,2×CPU
 Evidence: `site/audits/desktop-performance-v143.json`, `lossless-map-media-v143.json`, `visual-media-v143.json`, `back-navigation-v143.json` and `live-cutover-v143.json`.
 
 To rebuild derivatives, install Pillow and run `python scripts/build-lossless-maps.py`; normal guide generation remains `python site/build-site.py`. No external booking platform or original ordering portal is edited.
+
+## Preview entry correction — v144
+
+The owner reports that the entry appeared to open the original site. The first entry unconditionally redirected to the main route, where activation depended on a1000px viewport and session storage. Replace that redirect with a dedicated responsive gallery at the same URL. It immediately shows real, pixel-preserving captures of the new design and switches between six pages without leaving the preview. It works in narrow windows, on phones and when storage is unavailable. Desktop viewers can explicitly enter the existing interactive mode; a cache-busting `v` value avoids a stale main document and is already excluded from public share links. The current-design link clears the review flag. No production layout, order code, sources or performance assets change.
