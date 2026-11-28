@@ -111,7 +111,7 @@ var FD_ROYAL_TOUR = (function () {
     var bottomOrder=['pool','outdoor'];
     if(mergeDining)topOrder=topOrder.filter(function(id){return id!=='dining';});
     if(window.FD_RESORT_TOUR_LAYOUT){var arranged=FD_RESORT_TOUR_LAYOUT(parts);topOrder=arranged.top;bottomOrder=arranged.bottom;}
-    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/royal-tour-19-clarity-v1.png','eager',true);
+    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/royal-tour-19-clarity-v1.lossless.webp','eager',true);
     document.getElementById('royal-tour-host').appendChild(root);
     var back=document.querySelector('.tour-back');
     if(back){

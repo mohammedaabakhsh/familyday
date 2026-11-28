@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261128-unified-heading-size-v142';
-import { createChaletViews } from './venues/chalet.js?v=20261128-unified-heading-size-v142';
-import { createStayViews } from './venues/stay.js?v=20261128-unified-heading-size-v142';
-import { createSharedViews } from './shared/views.js?v=20261128-unified-heading-size-v142';
+import { createResortViews } from './venues/resort.js?v=20261129-desktop-review-v143';
+import { createChaletViews } from './venues/chalet.js?v=20261129-desktop-review-v143';
+import { createStayViews } from './venues/stay.js?v=20261129-desktop-review-v143';
+import { createSharedViews } from './shared/views.js?v=20261129-desktop-review-v143';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261128-unified-heading-size-v142';
-import '../js/specification-measurements.js?v=20261128-unified-heading-size-v142';
-import '../js/order-visit.js?v=20261128-unified-heading-size-v142';
+  VERSION = '20261129-desktop-review-v143';
+import '../js/specification-measurements.js?v=20261129-desktop-review-v143';
+import '../js/order-visit.js?v=20261129-desktop-review-v143';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -676,6 +676,7 @@ function renderMain() {
   bindView();
   warmServiceImages();
   resortOrders?.setContext(route);
+  window.FD_DESKTOP_PREVIEW?.render();
 }
 function destinations(...args) {
   return viewModules.shared.destinations(...args);
@@ -1350,3 +1351,10 @@ try {
     '<div class="error-state"><h1>تعذر تحميل الصفحة</h1><button class="button primary" onclick="location.reload()">إعادة المحاولة</button></div>';
   console.error(e);
 }
+
+// The review design is opt-in for this browser tab and never loads for regular/mobile visits.
+try {
+  if (sessionStorage.getItem('familyday.desktop-preview.v143') === '1' && matchMedia('(min-width:1000px)').matches) {
+    import('/desktop-preview/preview.js?v=20261129-desktop-v143').then((preview) => preview.mount()).catch(console.error);
+  }
+} catch (_) {}

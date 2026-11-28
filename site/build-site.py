@@ -114,6 +114,12 @@ boot_data=['/site/catalog.json','/site/share-metadata.json','/site/guide-copy.js
 preloads='\n'.join('<link rel="modulepreload" href="'+path+'?v='+VERSION+'">' for path in boot_modules)
 preloads+='\n'+'\n'.join('<link rel="preload" as="fetch" crossorigin href="'+path+'?v='+VERSION+'">' for path in boot_data)
 template=template.replace('</head>',preloads+'\n</head>')
+landing_images={
+ '/':'/imgs/panorama_2.webp',
+ '/resort/':next(u['images'][0] for u in CATALOG['units'] if u['id']==10),
+ '/chalet/':next(u['images'][0] for u in CATALOG['units'] if u['venue']=='chalet'),
+ '/stay/':next(u['images'][0] for u in CATALOG['units'] if u['venue']=='stay'),
+}
 native=[]
 for path in CONFIG['rootRoutes']:
  if path in PORTALS:continue
@@ -121,6 +127,11 @@ for path in CONFIG['rootRoutes']:
   write(ROOT/path.lstrip('/')/'index.html',redirect_page(REDIRECTS[path]));continue
  page=template
  page=re.sub(r'<body[^>]*>','<body class="'+('destination-flow' if path=='/' else 'complete-flow')+'">',page)
+ # Discover the original first image before application/data execution, without changing image loading attributes.
+ unit=next((u for u in CATALOG['units'] if u['path']==path),None)
+ first_image=unit['images'][0] if unit else landing_images.get(path)
+ if first_image:
+  page=page.replace('</head>','<link rel="preload" as="image" fetchpriority="high" href="'+html.escape(first_image,quote=True)+'">\n</head>')
  write(ROOT/path.lstrip('/')/'index.html',metadata(page,path,SHARES[path]));native.append(path)
 # Previously shared preview URLs are compatibility entries, not a second deployed guide.
 for path in CONFIG['rootRoutes']:
@@ -169,5 +180,5 @@ print(json.dumps({'nativePages':len(native),'protectedPortals':len(PORTALS),'pre
 # Shared measurement assets used by the native guide and independent visual documents.
 for visual in (SITE/'visuals').rglob('index.html'):
  text=visual.read_text()
- text=re.sub(r'((?:/js/specification-measurements\.js|/css/specification-measurements\.css|/site/visuals/assets/resort-data\.js|/site/visuals/bridge\.js)\?v=)[^"\s]+',lambda m:m[1]+VERSION,text)
+ text=re.sub(r'((?:/js/specification-measurements\.js|/css/specification-measurements\.css|/site/visuals/assets/resort-data\.js|/site/visuals/bridge\.js|/site/visuals/assets/(?:chalet-map|resort-map-data|[a-z]+-tour)\.js)\?v=)[^"\s]+',lambda m:m[1]+VERSION,text)
  visual.write_text(text)

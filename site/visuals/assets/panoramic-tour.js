@@ -173,7 +173,7 @@ var FD_PANORAMIC_TOUR = (function () {
     if(mergeDining)topOrder=topOrder.filter(function(id){return id!=='dining';});
     if(window.FD_RESORT_TOUR_LAYOUT){var arranged=FD_RESORT_TOUR_LAYOUT(parts);topOrder=arranged.top;bottomOrder=arranged.bottom;}
     else if(mergeDining){topOrder.push('tub');bottomOrder=['outdoor','pool'];lineLayout.sides.tub='right';}
-    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/panoramic-tour-21-clarity-v1.png','eager',false);
+    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/panoramic-tour-21-clarity-v1.lossless.webp','eager',false);
     document.getElementById('panoramic-tour-host').appendChild(root);
 
     var back=document.querySelector('.tour-back');

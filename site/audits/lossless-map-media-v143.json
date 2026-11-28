@@ -1,0 +1,174 @@
+{
+  "images": [
+    {
+      "source": "/imgs/bohemian-tour-20-clarity-v1.png",
+      "display": "/imgs/bohemian-tour-20-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2073097,
+      "displayBytes": 1519236,
+      "rgbaSha256": "9539385bc53fa236a694487e88e212c0020adb37ac0f92bec1654192181bdd18",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/chalet-tour-clarity-v1.png",
+      "display": "/imgs/chalet-tour-clarity-v1.lossless.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourceBytes": 1674706,
+      "displayBytes": 1226632,
+      "rgbaSha256": "cf67f0fb1938a1af5291d221a91f74c248e43383afdefaba25796221f4db4035",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/classic-tour-18-clarity-v1.png",
+      "display": "/imgs/classic-tour-18-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2217966,
+      "displayBytes": 1608618,
+      "rgbaSha256": "c5ea258481d719167fd324a859df1eb911595b6b93d885a61f0305aaa7703edb",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/dome-tour-15-clarity-v1.png",
+      "display": "/imgs/dome-tour-15-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 1828935,
+      "displayBytes": 1361276,
+      "rgbaSha256": "f2925d6d658ceae3d29cc3706351cd966b0406b28d1319c27f2ea1a6658b7954",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/dome-tour-16-clarity-v1.png",
+      "display": "/imgs/dome-tour-16-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 1881126,
+      "displayBytes": 1378364,
+      "rgbaSha256": "0370e19e1cd0b8ae6b7077f588ddef02005f5b1a4cfcefea5f8284bc9b23bf77",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/french-tour-13-clarity-v1.png",
+      "display": "/imgs/french-tour-13-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2112837,
+      "displayBytes": 1533946,
+      "rgbaSha256": "ae9d109c026b8d9585d1c6b24210d59e8e27bf9a7832c6af3904a8ec774ccdaa",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/greek-tour-10-clarity-v1.png",
+      "display": "/imgs/greek-tour-10-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2133511,
+      "displayBytes": 1596338,
+      "rgbaSha256": "42d14f101012cc7ebb72cd7342ee9846658b56a5908206023cc81bcc01a63b9e",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/greek-tour-11-clarity-v1.png",
+      "display": "/imgs/greek-tour-11-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2009601,
+      "displayBytes": 1512838,
+      "rgbaSha256": "b786da91f72b81869eaa3e7181b925f6415a54edb4e24f394f1fd2091fe00565",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/palm-tour-12-clarity-v1.png",
+      "display": "/imgs/palm-tour-12-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2357311,
+      "displayBytes": 1762266,
+      "rgbaSha256": "cb9f33f33024d02ca24333cc530e5aa3068d77e75ac8b8dc82515ad94a763a10",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/panoramic-tour-21-clarity-v1.png",
+      "display": "/imgs/panoramic-tour-21-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2008171,
+      "displayBytes": 1483068,
+      "rgbaSha256": "e10f17c2d84af0692f729a191b5368799cb3e1c2ac97e3af50cb711aca7a530a",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/pyramid-tour-17-clarity-v1.png",
+      "display": "/imgs/pyramid-tour-17-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2119955,
+      "displayBytes": 1523310,
+      "rgbaSha256": "ea0160efaca542277dfeca23023da6421825979c8bb2110b17df1accc07d2330",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/resort-map-v7-clear-road.png",
+      "display": "/imgs/resort-map-v7-clear-road.lossless.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourceBytes": 2072715,
+      "displayBytes": 1510114,
+      "rgbaSha256": "1b636209f70c78efec30838a534b109f50758d31714d55b749abcb7c486c9b35",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/royal-tour-19-clarity-v1.png",
+      "display": "/imgs/royal-tour-19-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2164668,
+      "displayBytes": 1572368,
+      "rgbaSha256": "020feef559f09158606119ad2e2b8eed1d353ecaa3f9e9ae160652d9b188dcec",
+      "pixelIdentical": true
+    },
+    {
+      "source": "/imgs/rustic-tour-14-clarity-v1.png",
+      "display": "/imgs/rustic-tour-14-clarity-v1.lossless.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourceBytes": 2110056,
+      "displayBytes": 1552716,
+      "rgbaSha256": "74ea3e42d8f5173ecf25fd44b9f5bcb77c85392d87b4fc968a856c849d760051",
+      "pixelIdentical": true
+    }
+  ],
+  "originalBytes": 28764655,
+  "displayBytes": 21141090
+}

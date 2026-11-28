@@ -94,8 +94,8 @@ var FD_DOME_TOUR = (function () {
     var bottomOrder=['outdoor','living','tub','pool'];
     if(mergeDining)topOrder=topOrder.filter(function(id){return id!=='dining';});
     if(window.FD_RESORT_TOUR_LAYOUT){var arranged=FD_RESORT_TOUR_LAYOUT(parts);topOrder=arranged.top;bottomOrder=arranged.bottom;}
-    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/dome-tour-15-clarity-v1.png','lazy',false);
-    root.querySelector('.dt-image').src='/imgs/dome-tour-'+(cabin.id===12?'16':'15')+'-clarity-v1.png';
+    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/dome-tour-15-clarity-v1.lossless.webp','lazy',false);
+    root.querySelector('.dt-image').src='/imgs/dome-tour-'+(cabin.id===12?'16':'15')+'-clarity-v1.lossless.webp';
     document.getElementById('dome-tour-host').appendChild(root);
     var back=document.querySelector('.tour-back');
     if(back){

@@ -101,7 +101,7 @@ var FD_PYRAMID_TOUR = (function () {
     var bottomOrder=['pool','tub','outdoor'];
     if(mergeDining)topOrder=topOrder.filter(function(id){return id!=='dining';});
     if(window.FD_RESORT_TOUR_LAYOUT){var arranged=FD_RESORT_TOUR_LAYOUT(parts);topOrder=arranged.top;bottomOrder=arranged.bottom;}
-    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/pyramid-tour-17-clarity-v1.png','lazy',false);
+    root.innerHTML=FD_TOUR_COMMON.markup(parts,topOrder,bottomOrder,'/imgs/pyramid-tour-17-clarity-v1.lossless.webp','lazy',false);
     document.getElementById('pyramid-tour-host').appendChild(root);
     var back=document.querySelector('.tour-back');
     if(back){

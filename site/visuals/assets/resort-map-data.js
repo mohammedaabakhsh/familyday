@@ -1,6 +1,6 @@
 // Shared, owner-approved map geometry and imagery. Both the resort map and guide read this file.
 window.FD_RESORT_MAP_DATA = {
-  image: "imgs/resort-map-v7-clear-road.png",
+  image: "imgs/resort-map-v7-clear-road.lossless.webp",
   locations: [
     // Owner-confirmed plot directly above the two domes on the left.
     { key: 'pyramid', cabinId: 2, x: 25.359, y: 35.008, labelSide: 'left', labelRightX: 16,

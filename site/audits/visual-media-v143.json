@@ -1,0 +1,2072 @@
+{
+  "version": "20261129-desktop-review-v143",
+  "sourceFactsUnchanged": true,
+  "cases": [
+    {
+      "tour": "dome",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 6.823937894194908e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674583069972e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "tub"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.2302029047217856e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "pyramid",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 4.443426456088363e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.3931533479922506e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.4850494472566486e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 8.211440456559952e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 5.6271633502496455e-06,
+          "visible": [
+            "tub"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.2976252243611755e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 4.8828125045474735e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "classic",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 6,
+      "checks": [
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 3.051757815342171e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 4.76699808854679e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.959078511365512e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 3.662109378410605e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.563262754735406e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674615225464e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "greek",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.823937900550195e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 3.860202198517121e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.4699212124761872e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.0986328106810106e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 7.549631886429341e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.4962952494564317e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.4749812007335578e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "palm",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 0,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "twin"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674562972787e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 6.103515630684342e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "bohemian",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.2283088234971984e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.5295366305384532e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 4.4013077134056644e-06,
+          "visible": [
+            "twin"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.2022531481557904e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 1.930101108246294e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 3.452669833227989e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 9.884115450431168e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "french",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.5012663405360522e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 5.493164081826762e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 6.103515630684342e-06,
+          "visible": [
+            "twin"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 5.758045122377126e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 5.925441846875026e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674607186591e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "rustic",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674562972787e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.0429692091613751e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.3203923116568703e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 3.558930598321394e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 9.765625009094947e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.2744514801421122e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 3.28684374686011e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "royal",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.224389032605827e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.3483106694685802e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 7.481476245832977e-06,
+          "visible": [
+            "twin"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 6.224389060475607e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 7.93457031442393e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.2267914585160906e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.220703097715159e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "panoramic",
+      "query": "",
+      "width": 390,
+      "height": 844,
+      "controls": 8,
+      "checks": [
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.4727695950496737e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 4.920811616771975e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 4.8828125045474735e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.713867179541921e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 1.509926377975196e-05,
+          "visible": [
+            "tub"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.6422880913119905e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 3.0517578011313162e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 2.0716018999367932e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "dome",
+      "query": "?cabin=12",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.1035156022626325e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 6.823937894194908e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 8.631674583069972e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "tub"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.2302029047217856e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "greek",
+      "query": "?cabin=13",
+      "width": 390,
+      "height": 844,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.823937900550195e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": "left",
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 3.860202198517121e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.4699212124761872e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": "right",
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.0986328106810106e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 7.549631886429341e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": "bottom",
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.4962952494564317e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.4749812007335578e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "dome",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 5.493164081826762e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.103515772792889e-07,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.050088535213302e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 1.2448778120951214e-05,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 7.32421875682121e-06,
+          "visible": [
+            "tub"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.8147056572186935e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 2.729575157677963e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "pyramid",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 2.3011468070303688e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.7133384896408355e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 5.9602322332763585e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 1.2875380344829306e-05,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 2.0692988400463236e-05,
+          "visible": [
+            "tub"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.9555648840399565e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.5136718786834535e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "classic",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 6,
+      "checks": [
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 6.823937894194908e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.486977639309603e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.300531176918662e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 6.958007816137979e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 2.4574970254442272e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 5.6785660541314045e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "greek",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.57368748844244e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 4.606436113567716e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 2.1974012508697186e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.2695312534560799e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 5.720397681510765e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 6.995385123571447e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.2362293800592436e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "palm",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.713867179541921e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.103515630684342e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.3647875902784988e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.2448778065211654e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 2.4414062522737368e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 9.765625009094947e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 2.5165439626026657e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "bohemian",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.9537352580302105e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.468957835595196e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.0532057952183652e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.1264914070999875e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 7.434272449144432e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.4517645285280203e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.743683724592657e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "french",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.7201088891992454e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.9531250018189894e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 9.456313715476249e-06,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 7.32421875682121e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 1.2207031261368684e-05,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 9.033203095466004e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.7105531263683026e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "rustic",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.4900580569220516e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.9654457600854373e-05,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.4871050074403942e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 7.380965047475313e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 5.859375022509994e-06,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 2.638639529334759e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 9.164220860888757e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "royal",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 8.886852912176727e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 5.568600938908079e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.2326079604166885e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 6.011265740778952e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 2.657546672830678e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 2.729575221230837e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 6.573687509553556e-06,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "panoramic",
+      "query": "",
+      "width": 1440,
+      "height": 1000,
+      "controls": 8,
+      "checks": [
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 1.3488079081987216e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.344134016772832e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 6.225585934771516e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 1.3770158939585384e-05,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 8.082492801427396e-06,
+          "visible": [
+            "tub"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 2.250865342566072e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 8.63167458306997e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 3.080528445703518e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "dome",
+      "query": "?cabin=12",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 5.493164081826762e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.103515772792889e-07,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.050088535213302e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 1.2448778120951214e-05,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "tub",
+          "hits": [],
+          "outside": [],
+          "error": 7.32421875682121e-06,
+          "visible": [
+            "tub"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 1.8147056572186935e-05,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 2.729575157677963e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    },
+    {
+      "tour": "greek",
+      "query": "?cabin=13",
+      "width": 1440,
+      "height": 1000,
+      "controls": 7,
+      "checks": [
+        {
+          "id": "bedroom",
+          "hits": [],
+          "outside": [],
+          "error": 6.57368748844244e-06,
+          "visible": [
+            "bedroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "bathroom",
+          "hits": [],
+          "outside": [],
+          "error": 4.606436113567716e-06,
+          "visible": [
+            "bathroom"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "twin",
+          "hits": [],
+          "outside": [],
+          "error": 2.1974012508697186e-05,
+          "visible": [
+            "twin"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "living",
+          "hits": [],
+          "outside": [],
+          "error": 1.2695312534560799e-05,
+          "visible": [
+            "living"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "kitchen",
+          "hits": [],
+          "outside": [],
+          "error": 5.720397681510765e-06,
+          "visible": [
+            "kitchen"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "pool",
+          "hits": [],
+          "outside": [],
+          "error": 6.995385123571447e-06,
+          "visible": [
+            "pool"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        },
+        {
+          "id": "outdoor",
+          "hits": [],
+          "outside": [],
+          "error": 1.2362293800592436e-05,
+          "visible": [
+            "outdoor"
+          ],
+          "exit": null,
+          "bodyOverflow": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

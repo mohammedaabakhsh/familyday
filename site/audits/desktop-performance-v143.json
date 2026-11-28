@@ -1,0 +1,82 @@
+{
+  "baselineCommit": "4941f4bc27f42583f9df518087cccf47e561c920",
+  "previewOnly": true,
+  "previewWidths": [
+    1024,
+    1280,
+    1440
+  ],
+  "previewPageChecks": 33,
+  "mobileProductionStylesUnchanged": true,
+  "requestControllersUnchanged": true,
+  "originalIllustrationsUnchanged": true,
+  "hotspotsAndAllVisualSourceExceptImageExtensionUnchanged": true,
+  "canonicalDataUnchanged": true,
+  "networkProfile": {
+    "latencyMs": 120,
+    "downloadBytesPerSecond": 524288,
+    "cpuSlowdown": 2,
+    "cache": "disabled"
+  },
+  "singleControlledColdLoadComparison": [
+    {
+      "route": "/resort/",
+      "beforeLcpMs": 2096,
+      "afterLcpMs": 1800,
+      "beforeHeroStartMs": 1532.6000000014901,
+      "afterHeroStartMs": 46.100000001490116
+    },
+    {
+      "route": "/chalet/",
+      "beforeLcpMs": 2932,
+      "afterLcpMs": 2744,
+      "beforeHeroStartMs": 1473,
+      "afterHeroStartMs": 47.79999999701977
+    },
+    {
+      "route": "/cabins/dome-1/",
+      "beforeLcpMs": 2860,
+      "afterLcpMs": 1872,
+      "beforeHeroStartMs": 1451,
+      "afterHeroStartMs": 30
+    }
+  ],
+  "mapTransferBeforeBytes": 28764655,
+  "mapTransferAfterBytes": 21141090,
+  "mapTransferSavingPercent": 26.5,
+  "previewOrderChecks": {
+    "restaurantDeleteReadd": true,
+    "nativeRequestCloseReopen": true,
+    "errors": []
+  },
+  "mapControlChecks": [
+    {
+      "width": 1254,
+      "route": "/chalet-map/",
+      "controls": 10,
+      "src": "http://127.0.0.1:8180/imgs/chalet-tour-clarity-v1.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/resort-map/",
+      "controls": 0,
+      "src": "http://127.0.0.1:8180/imgs/resort-map-v7-clear-road.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/chalet-map/",
+      "controls": 10,
+      "src": "http://127.0.0.1:8180/imgs/chalet-tour-clarity-v1.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/resort-map/",
+      "controls": 0,
+      "src": "http://127.0.0.1:8180/imgs/resort-map-v7-clear-road.lossless.webp",
+      "height": 1254
+    }
+  ]
+}
