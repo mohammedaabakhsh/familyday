@@ -2,14 +2,14 @@
 @media (min-width:1000px){
 body[data-desktop-layout]{--header:90px;padding-top:0;background:radial-gradient(ellipse at 0 0,#12313c66,transparent 55%),#071a26}
 body[data-desktop-layout] .header{top:0;height:90px;padding:16px 40px;background:#071a26f5;border-bottom:1px solid #244550;backdrop-filter:none}
-body[data-desktop-layout] .header-wrap{display:grid;grid-template-columns:220px minmax(0,1fr) 110px 44px;grid-template-areas:none;gap:14px;max-width:1320px;height:58px;margin:auto}
+body[data-desktop-layout] .header-wrap{display:grid;grid-template-columns:220px minmax(0,1fr) 150px 44px;grid-template-areas:none;gap:14px;max-width:1320px;height:58px;margin:auto}
 body[data-desktop-layout] .header-identity{grid-area:auto;grid-column:1;grid-row:1;max-width:none;justify-self:start;font-size:17px;color:var(--ink)}
 body[data-desktop-layout] .desktop-brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
 body[data-desktop-layout] .desktop-brand img{width:52px;height:52px;object-fit:contain}
 body[data-desktop-layout] .desktop-brand strong{font-size:17px;line-height:1.4}
-body[data-desktop-layout] .header-start{grid-area:auto;grid-column:3;grid-row:1;justify-self:end;max-width:110px}
+body[data-desktop-layout] .header-start{grid-area:auto;grid-column:3;grid-row:1;justify-self:end;max-width:150px}
 body[data-desktop-layout] .header-actions{grid-area:auto;grid-column:4;grid-row:1}
-body[data-desktop-layout] .context-back{font-size:12px;gap:5px;max-width:110px}
+body[data-desktop-layout] .context-back{font-size:12px;gap:5px;max-width:150px}
 body[data-desktop-layout] .context-back>.icon-button{width:32px;height:32px;flex-basis:32px}
 body[data-desktop-layout] .bottom-nav{position:fixed;top:20px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);max-width:660px;width:calc(100% - 570px);height:50px;display:flex;justify-content:center;gap:5px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none;z-index:41;grid-template-rows:none}
 body[data-desktop-layout] .bottom-nav[hidden]{display:none}
@@ -115,5 +115,33 @@ body[data-desktop-layout].focused-view #main>.view{height:100%}
 body[data-desktop-layout] .tour-frame{height:100%;min-height:0}
 body[data-desktop-layout] .toast{bottom:30px}
 body[data-desktop-layout] .service-cta{bottom:0}
-@media(max-width:1199px){body[data-desktop-layout] .resort-overview{gap:24px}body[data-desktop-layout] .resort-intro h1{font-size:34px}body[data-desktop-layout] .bottom-nav{width:calc(100% - 570px)}body[data-desktop-layout] .bottom-nav a{padding:8px;font-size:13px}body[data-desktop-layout] .bottom-nav .icon{display:none}body[data-desktop-layout] .desktop-brand strong{font-size:15px}body[data-desktop-layout] .detail-layout{gap:28px}}
+/* Keep the featured accommodation tab's gold identity from the phone design. */
+body[data-desktop-layout] .bottom-nav a.nav-featured{flex:1.2;color:var(--gold)}
+body[data-desktop-layout] .bottom-nav .nav-featured .nav-icon{width:32px;height:32px;border-radius:10px;background:var(--gold);color:#12313b}
+body[data-desktop-layout] .bottom-nav .nav-featured .icon{display:block;width:20px;height:20px}
+body[data-desktop-layout] .bottom-nav .nav-featured[aria-current=page]{background:#e1c49518;color:#f3d8a9;box-shadow:inset 0 0 0 1px #e1c49545}
+/* The back action sits on the left of the desktop header. */
+body[data-desktop-layout] .context-back{direction:ltr;gap:7px}
+body[data-desktop-layout] .context-back>span:last-child{direction:rtl;text-align:right}
+body[data-desktop-layout] .context-back>.icon-button .icon{transform:rotate(180deg)}
+/* Compact service photos beside their existing content; preserve every image in full. */
+body[data-desktop-layout] #main .desktop-service-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:32px;align-items:start;margin:24px 0 30px}
+body[data-desktop-layout] #main .desktop-service-layout>.service-main-photo,
+body[data-desktop-layout] #main .desktop-service-layout>.package-gallery{min-width:0;margin:0;width:100%;align-self:start}
+body[data-desktop-layout] #main .desktop-service-content{min-width:0}
+body[data-desktop-layout] #main .desktop-service-content>:first-child{margin-top:0}
+body[data-desktop-layout] #main .desktop-service-content>:last-child{margin-bottom:0}
+body[data-desktop-layout] #main :is(.service-guide,.dining-guide) .service-static-photo{display:block;width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;margin-inline:auto;border-radius:16px}
+body[data-desktop-layout] #main :is(.service-guide,.dining-guide) .package-gallery .package-image{flex:0 0 auto;width:min(100%,420px);height:auto;max-width:100%;aspect-ratio:auto;background:transparent}
+body[data-desktop-layout] #main :is(.service-guide,.dining-guide) .package-image img{display:block;width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;margin-inline:auto}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-prices:has(>article:only-child){grid-template-columns:minmax(0,1fr)}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-prices article{padding:22px}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-prices h2{font-size:19px}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-prices p,
+body[data-desktop-layout] #main .desktop-service-content .service-guide-notes p{font-size:14px;line-height:1.85}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-prices strong{color:var(--gold);font-size:23px}
+body[data-desktop-layout] #main .desktop-service-content .dining-guide-options{grid-template-columns:minmax(0,1fr);margin-top:0}
+body[data-desktop-layout] #main .desktop-service-content .package summary{min-height:60px;padding:16px;font-size:16px}
+body[data-desktop-layout] #main .desktop-service-content .service-guide-link{margin-top:24px}
+@media(max-width:1199px){body[data-desktop-layout] .bottom-nav .nav-featured .nav-icon{width:28px;height:28px}body[data-desktop-layout] #main .desktop-service-layout{gap:24px}body[data-desktop-layout] .resort-overview{gap:24px}body[data-desktop-layout] .resort-intro h1{font-size:34px}body[data-desktop-layout] .bottom-nav{width:calc(100% - 570px)}body[data-desktop-layout] .bottom-nav a{padding:8px;font-size:13px}body[data-desktop-layout] .bottom-nav .icon{display:none}body[data-desktop-layout] .desktop-brand strong{font-size:15px}body[data-desktop-layout] .detail-layout{gap:28px}}
 }

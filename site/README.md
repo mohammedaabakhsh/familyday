@@ -190,3 +190,7 @@ The owner-requested desktop proposal is isolated at `/desktop-preview/`; its top
 ## Approved desktop version — v145
 
 The owner has approved the desktop proposal for normal visits. `desktop.css` and `desktop.js` apply it automatically at widths of at least 1000px without preview state. The phone experience, content, request controllers and earlier loading improvements remain intact. [Implementation and verification](../docs/desktop-live-v145.md) record the approval, responsive behavior, mobile pixel comparisons, navigation and request checks. `/desktop-preview/` remains a reference gallery and now links to the approved live version.
+
+## Desktop service scale and navigation — v146
+
+[Owner-requested refinements](../docs/desktop-service-refinement-v146.md) pair compact, uncropped service photos with their existing details, keep the featured accommodation tab gold, and reverse the left-side desktop Back arrow. The original service nodes are restored on phone widths; content, request fields/controllers and phone pixels remain unchanged.

@@ -1,0 +1,68 @@
+{
+  "version": "20261129-desktop-details-v146",
+  "desktopViews": 55,
+  "widths": [
+    1024,
+    1440,
+    1600,
+    1920,
+    2400
+  ],
+  "routes": [
+    "/chalet/services/games/",
+    "/services/games/",
+    "/services/cinema/",
+    "/services/dining-tables/",
+    "/stay/services/",
+    "/services/coordination/",
+    "/services/outdoor-seating/",
+    "/services/hospitality/packages/",
+    "/services/extras/",
+    "/services/water-games/",
+    "/chalet/services/water-games/"
+  ],
+  "maxServiceImageHeightPx": 360,
+  "imagesContainUncropped": true,
+  "backArrowPointsLeft": true,
+  "featuredAccommodationTabGold": true,
+  "mobileChecks": [
+    {
+      "route": "/chalet/services/games/",
+      "mobilePixelsAndDomIdentical": true,
+      "resizeRestoresExactDom": true
+    },
+    {
+      "route": "/services/cinema/",
+      "mobilePixelsAndDomIdentical": true,
+      "resizeRestoresExactDom": true
+    },
+    {
+      "route": "/services/dining-tables/",
+      "mobilePixelsAndDomIdentical": true,
+      "resizeRestoresExactDom": true
+    },
+    {
+      "route": "/stay/services/",
+      "mobilePixelsAndDomIdentical": true,
+      "resizeRestoresExactDom": true
+    }
+  ],
+  "sourceContentAndOrderControllersUnchanged": true,
+  "desktopRestaurantAndCoordinationRecovery": true,
+  "requestRecoverySuiteChecks": 26,
+  "canonicalReview": {
+    "routes": 82,
+    "aliases": 82,
+    "legacyHashes": 44,
+    "galleryPhotos": 153,
+    "errors": []
+  },
+  "errors": [],
+  "desktopRequestsChecked": [
+    "chalet games",
+    "cinema",
+    "dining",
+    "rest-house slide"
+  ],
+  "restHouseDesktopCloseReopenRetainsFields": true
+}
