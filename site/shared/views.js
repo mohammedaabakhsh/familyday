@@ -269,9 +269,9 @@ export function createSharedViews(context) {
     );
   }
 
-  function packagePhotos(p, { zoom = true } = {}) {
-    const { displayServiceImage, guideCopy, reviewedGuide, safe } = context;
-    return p.images?.length
+  function packagePhotos(p, { zoom = true, navigation = false } = {}) {
+    const { displayServiceImage, guideCopy, icon, reviewedGuide, safe } = context;
+    const gallery = p.images?.length
       ? `<div class="package-gallery">${p.images
           .map((src, i) => {
             const size = guideCopy.serviceImageSizes?.[src.split('?')[0]] || p.dimensions,
@@ -281,6 +281,9 @@ export function createSharedViews(context) {
           })
           .join('')}</div>`
       : '';
+    return navigation && p.images?.length > 1
+      ? `<div class="package-carousel" role="group" aria-label="صور ${safe(p.name)}">${gallery}<button type="button" class="gallery-control previous" data-package-step="-1" aria-label="الصورة السابقة" disabled>${icon('right')}</button><button type="button" class="gallery-control next" data-package-step="1" aria-label="الصورة التالية">${icon('left')}</button><span class="package-photo-count" dir="ltr" role="status" aria-live="polite" aria-atomic="true">1 / ${p.images.length}</span></div>`
+      : gallery;
   }
 
   function guideNotes(notes) {

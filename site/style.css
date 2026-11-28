@@ -510,6 +510,13 @@ body.resort-services #main{width:100%;max-width:none;height:100dvh;min-height:0;
 .resort-catalog-panel .catalog-heading .text-link::after{content:"";position:absolute;inset-inline:0;top:50%;height:44px;transform:translateY(-50%)}
 
 /* Prefer single-line headings and facts while retaining a readable narrow-screen fallback. */
+.package-carousel{position:relative;margin:6px 0 14px}
+.resort-service .package-carousel>.package-gallery{margin:0;scrollbar-width:none}
+.package-carousel>.package-gallery::-webkit-scrollbar{display:none}
+.package-carousel>.gallery-control{z-index:1;cursor:pointer}
+.package-carousel>.gallery-control:disabled{opacity:.4;cursor:default}
+.package-carousel>.gallery-control:focus-visible,.package-carousel>.package-gallery:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+.package-photo-count{position:absolute;bottom:12px;right:12px;padding:5px 8px;border-radius:5px;background:#071a26c4;color:#eff6f7;font-size:12px;line-height:1.5;pointer-events:none;white-space:nowrap}
 .resort-home .facts-strip{grid-template-columns:auto auto auto;justify-content:space-between;gap:8px}
 .resort-home .facts-strip span{white-space:nowrap}
 .catalog-heading h1{white-space:nowrap}

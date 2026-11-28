@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261129-centered-intros-v148';
-import { createChaletViews } from './venues/chalet.js?v=20261129-centered-intros-v148';
-import { createStayViews } from './venues/stay.js?v=20261129-centered-intros-v148';
-import { createSharedViews } from './shared/views.js?v=20261129-centered-intros-v148';
+import { createResortViews } from './venues/resort.js?v=20261129-package-arrows-v149';
+import { createChaletViews } from './venues/chalet.js?v=20261129-package-arrows-v149';
+import { createStayViews } from './venues/stay.js?v=20261129-package-arrows-v149';
+import { createSharedViews } from './shared/views.js?v=20261129-package-arrows-v149';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261129-centered-intros-v148';
-import '../js/specification-measurements.js?v=20261129-centered-intros-v148';
-import '../js/order-visit.js?v=20261129-centered-intros-v148';
+  VERSION = '20261129-package-arrows-v149';
+import '../js/specification-measurements.js?v=20261129-package-arrows-v149';
+import '../js/order-visit.js?v=20261129-package-arrows-v149';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -907,6 +907,7 @@ function unavailable() {
 }
 function bindView() {
   bindServiceDirectory();
+  bindPackageCarousels();
   const restaurant = $('.restaurant-guide');
   if (restaurant) {
     if (restaurantInline) restaurantInline.bind(restaurant);
@@ -946,6 +947,48 @@ function bindView() {
       { passive: true },
     );
   if ($('.faq-guide')) bindFaqGuide();
+}
+function bindPackageCarousels() {
+  for (const root of main.querySelectorAll('.package-carousel')) {
+    const track = $('.package-gallery', root),
+      slides = [...track.children],
+      previous = $('[data-package-step="-1"]', root),
+      next = $('[data-package-step="1"]', root),
+      count = $('.package-photo-count', root);
+    let index = 0;
+    track.tabIndex = 0;
+    track.setAttribute('aria-label', 'اسحب لتصفح الصور أو استخدم الأسهم');
+    function update() {
+      const box = track.getBoundingClientRect();
+      if (!box.width) return;
+      const center = box.left + box.width / 2;
+      index = slides.reduce((nearest, slide, i) => {
+        const a = slide.getBoundingClientRect(), b = slides[nearest].getBoundingClientRect();
+        return Math.abs(a.left + a.width / 2 - center) < Math.abs(b.left + b.width / 2 - center) ? i : nearest;
+      }, 0);
+      count.textContent = `${index + 1} / ${slides.length}`;
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+    function go(to) {
+      to = Math.max(0, Math.min(slides.length - 1, to));
+      const box = track.getBoundingClientRect(), slide = slides[to].getBoundingClientRect();
+      track.scrollTo({
+        left: track.scrollLeft + slide.left + slide.width / 2 - box.left - box.width / 2,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }
+    previous.addEventListener('click', () => go(index - 1));
+    next.addEventListener('click', () => go(index + 1));
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      go(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : index + (event.key === 'ArrowLeft' ? 1 : -1));
+    });
+    root.closest('details')?.addEventListener('toggle', update);
+    update();
+  }
 }
 function showViewer(title, html) {
   returnFocus = document.activeElement;
