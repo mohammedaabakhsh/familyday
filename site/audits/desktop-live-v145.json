@@ -1,0 +1,94 @@
+{
+  "version": "20261129-desktop-live-v145",
+  "approvedBaseline": "f54fc93fd39f16759376d5755502a2e7dbec7d4f",
+  "desktopWidths": [
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "desktopPageChecks": 60,
+  "routes": [
+    "/",
+    "/resort/",
+    "/cabins/",
+    "/cabins/dome-1/",
+    "/services/",
+    "/services/coordination/",
+    "/services/dining-tables/",
+    "/services/cinema/",
+    "/chalet/",
+    "/chalet/details/",
+    "/chalet/services/",
+    "/stay/",
+    "/stay/sections/",
+    "/stay/compare/",
+    "/stay/contact/"
+  ],
+  "mobilePixelComparisons": [
+    "resort",
+    "chalet",
+    "stay",
+    "stay/sections",
+    "services/coordination",
+    "chalet/details (same-origin HEAD baseline)"
+  ],
+  "resizeRestoresMobileHeader": true,
+  "storageNotRequired": true,
+  "noPreviewBarOrFlagRequired": true,
+  "unchangedFiles": [
+    "site/catalog.json",
+    "data/services.json",
+    "site/guide-copy.json",
+    "site/structured-data.json",
+    "site/orders/native-orders.js",
+    "site/orders/restaurant-inline.js",
+    "site/style.css",
+    "site/stay.css",
+    "site/chalet.css"
+  ],
+  "desktopOrderChecks": {
+    "restaurantDeleteReadd": true,
+    "nativeRequestCloseReopen": true,
+    "errors": []
+  },
+  "mapChecks": [
+    {
+      "width": 1254,
+      "route": "/chalet-map/",
+      "controls": 10,
+      "src": "http://127.0.0.1:8182/imgs/chalet-tour-clarity-v1.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/resort-map/",
+      "controls": 0,
+      "src": "http://127.0.0.1:8182/imgs/resort-map-v7-clear-road.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/chalet-map/",
+      "controls": 10,
+      "src": "http://127.0.0.1:8182/imgs/chalet-tour-clarity-v1.lossless.webp",
+      "height": 1254
+    },
+    {
+      "width": 1254,
+      "route": "/resort-map/",
+      "controls": 0,
+      "src": "http://127.0.0.1:8182/imgs/resort-map-v7-clear-road.lossless.webp",
+      "height": 1254
+    }
+  ],
+  "routeReview": {
+    "routes": 82,
+    "aliases": 82,
+    "legacyHashes": 44,
+    "galleryPhotos": 153,
+    "errors": []
+  },
+  "requestRecoveryChecks": 26,
+  "errors": []
+}

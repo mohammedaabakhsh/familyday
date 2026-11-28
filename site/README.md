@@ -186,3 +186,7 @@ The v135 follow-up versions iframe documents as well as their shared measurement
 ## Desktop design review and loading — v143
 
 The owner-requested desktop proposal is isolated at `/desktop-preview/`; its top bar exits to the current design. Only opted-in desktop tabs load `desktop-preview/preview.js` and `layout.css`; the production phone layout remains unchanged. [Review scope, measured loading changes and verification](../docs/desktop-preview-performance-v143.md) also cover earlier discovery of the original hero image and pixel-identical smaller transfers for all 14 illustrated maps. Original PNGs, photos, order lifecycle and source content are retained.
+
+## Approved desktop version — v145
+
+The owner has approved the desktop proposal for normal visits. `desktop.css` and `desktop.js` apply it automatically at widths of at least 1000px without preview state. The phone experience, content, request controllers and earlier loading improvements remain intact. [Implementation and verification](../docs/desktop-live-v145.md) record the approval, responsive behavior, mobile pixel comparisons, navigation and request checks. `/desktop-preview/` remains a reference gallery and now links to the approved live version.
