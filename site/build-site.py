@@ -131,7 +131,7 @@ for path in CONFIG['rootRoutes']:
  unit=next((u for u in CATALOG['units'] if u['path']==path),None)
  first_image=unit['images'][0] if unit else landing_images.get(path)
  if first_image:
-  page=page.replace('</head>','<link rel="preload" as="image" fetchpriority="high" href="'+html.escape(first_image,quote=True)+'">\n</head>')
+  page=page.replace('</head>','<link rel="preload" as="image" fetchpriority="high" data-page-href="'+html.escape(first_image,quote=True)+'"><script>document.currentScript.previousElementSibling.href=document.currentScript.previousElementSibling.dataset.pageHref;</script>\n</head>')
  write(ROOT/path.lstrip('/')/'index.html',metadata(page,path,SHARES[path]));native.append(path)
 # Previously shared preview URLs are compatibility entries, not a second deployed guide.
 for path in CONFIG['rootRoutes']:

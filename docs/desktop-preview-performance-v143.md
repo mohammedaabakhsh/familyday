@@ -12,11 +12,11 @@ The proposal replaces the floating phone navigation with a desktop header, gives
 
 ## Loading changes published to normal visits
 
-The builder adds a high-priority preload for the actual original first image on the destination page, each venue home and accommodation detail documents. This starts the same request before application/data execution; DOM image sources, loading attributes, photo resolution, all galleries and loading/retention policies remain intact. No deferred-image scheme is introduced.
+The builder adds a high-priority preload for the actual original first image on the destination page, each venue home and accommodation detail documents. A tiny inline activation exposes its URL only in the visitor browser, preserving text-only static sharing hints. This starts the same request before application/data execution; DOM image sources, loading attributes, photo resolution, all galleries and loading/retention policies remain intact. No deferred-image scheme is introduced.
 
 Fourteen illustrated maps/tours now transfer lossless WebP derivatives. `scripts/build-lossless-maps.py` checks all four RGBA channels byte-for-byte after decoding, including transparency. The image dimensions, pixels, illustration/marker coordinates and every original PNG remain unchanged. Total illustrated-image transfer falls from 28,764,655 to 21,141,090 bytes, a 26.5% reduction. The only changes in their source modules are the image suffix; the build refreshes the affected visual-script cache keys. The original PNGs stay downloadable.
 
-A single controlled cold-load comparison (120ms latency,512KiB/s download,2×CPU slowdown, cache disabled) measured LCP changes of 2096→1800ms for the resort home,2932→2744ms for the chalet home, and2860→1872ms for Dome 1. These are scoped laboratory observations, not guarantees for every connection or every page. The shared production layout styles and request controllers are byte-identical to baseline.
+A single controlled cold-load comparison (120ms latency,512KiB/s download,2×CPU slowdown, cache disabled) measured LCP changes of 2092→1828ms for the resort home,2872→2724ms for the chalet home, and2832→1808ms for Dome 1. These are scoped laboratory observations, not guarantees for every connection or every page. The shared production layout styles and request controllers are byte-identical to baseline.
 
 ## Validation
 

@@ -21,24 +21,24 @@
   "singleControlledColdLoadComparison": [
     {
       "route": "/resort/",
-      "beforeLcpMs": 2096,
-      "afterLcpMs": 1800,
-      "beforeHeroStartMs": 1532.6000000014901,
-      "afterHeroStartMs": 46.100000001490116
+      "beforeLcpMs": 2092,
+      "afterLcpMs": 1828,
+      "beforeHeroStartMs": 1508.6000000014901,
+      "afterHeroStartMs": 793.2000000029802
     },
     {
       "route": "/chalet/",
-      "beforeLcpMs": 2932,
-      "afterLcpMs": 2744,
-      "beforeHeroStartMs": 1473,
-      "afterHeroStartMs": 47.79999999701977
+      "beforeLcpMs": 2872,
+      "afterLcpMs": 2724,
+      "beforeHeroStartMs": 1437.1000000014901,
+      "afterHeroStartMs": 776.5
     },
     {
       "route": "/cabins/dome-1/",
-      "beforeLcpMs": 2860,
-      "afterLcpMs": 1872,
-      "beforeHeroStartMs": 1451,
-      "afterHeroStartMs": 30
+      "beforeLcpMs": 2832,
+      "afterLcpMs": 1808,
+      "beforeHeroStartMs": 1396.5,
+      "afterHeroStartMs": 783.6999999955297
     }
   ],
   "mapTransferBeforeBytes": 28764655,
@@ -78,5 +78,6 @@
       "src": "http://127.0.0.1:8180/imgs/resort-map-v7-clear-road.lossless.webp",
       "height": 1254
     }
-  ]
+  ],
+  "preloadHintsBrowserActivated": true
 }
