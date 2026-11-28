@@ -1,0 +1,68 @@
+{
+  "baseline": "4941f4bc27f42583f9df518087cccf47e561c920",
+  "checks": [
+    {
+      "path": "/resort/",
+      "width": 390,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/services/coordination/",
+      "width": 390,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/chalet/services/games/",
+      "width": 390,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/stay/sections/",
+      "width": 390,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/chalet/details/",
+      "width": 390,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/resort/",
+      "width": 1440,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/services/coordination/",
+      "width": 1440,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/chalet/services/games/",
+      "width": 1440,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/stay/sections/",
+      "width": 1440,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    },
+    {
+      "path": "/chalet/details/",
+      "width": 1440,
+      "pixelIdenticalToV142": true,
+      "differingPixels": 0
+    }
+  ],
+  "oldPreviewRedirect": "/resort/?v=147",
+  "originalSourceFilesMatched": 9,
+  "speedImprovementsRetained": true
+}

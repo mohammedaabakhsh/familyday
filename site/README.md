@@ -183,14 +183,18 @@ Cinema's standalone section shows its photo immediately, using the same shared g
 
 The v135 follow-up versions iframe documents as well as their shared measurement assets. The internal `assetVersion` parameter is removed by the navigation bridge and does not enter public share links.
 
-## Desktop design review and loading — v143
+## Current layout: original shared design restored — v147
+
+The owner withdrew the desktop redesign. The live design again matches v142 on desktop and phone; v145/v146 below are historical. Native pages no longer load desktop layout assets, and `/desktop-preview/` redirects to the restored resort page. Only the independent v143 speed improvements remain. [Rollback scope and verification](../docs/desktop-rollback-v147.md).
+
+## Desktop design review and loading — v143 (historical)
 
 The owner-requested desktop proposal is isolated at `/desktop-preview/`; its top bar exits to the current design. Only opted-in desktop tabs load `desktop-preview/preview.js` and `layout.css`; the production phone layout remains unchanged. [Review scope, measured loading changes and verification](../docs/desktop-preview-performance-v143.md) also cover earlier discovery of the original hero image and pixel-identical smaller transfers for all 14 illustrated maps. Original PNGs, photos, order lifecycle and source content are retained.
 
-## Approved desktop version — v145
+## Approved desktop version — v145 (withdrawn by v147)
 
 The owner has approved the desktop proposal for normal visits. `desktop.css` and `desktop.js` apply it automatically at widths of at least 1000px without preview state. The phone experience, content, request controllers and earlier loading improvements remain intact. [Implementation and verification](../docs/desktop-live-v145.md) record the approval, responsive behavior, mobile pixel comparisons, navigation and request checks. `/desktop-preview/` remains a reference gallery and now links to the approved live version.
 
-## Desktop service scale and navigation — v146
+## Desktop service scale and navigation — v146 (withdrawn by v147)
 
 [Owner-requested refinements](../docs/desktop-service-refinement-v146.md) pair compact, uncropped service photos with their existing details, keep the featured accommodation tab gold, and reverse the left-side desktop Back arrow. The original service nodes are restored on phone widths; content, request fields/controllers and phone pixels remain unchanged.

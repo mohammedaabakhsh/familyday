@@ -109,7 +109,7 @@ template=(SITE/'template.html').read_text()
 template=re.sub(r'(/site/[^"?]+\.(?:js|css)[?]v=)[^\"]+',lambda m:m[1]+VERSION,template)
 template=re.sub(r'(/css/specification-measurements\.css[?]v=)[^\"]+',lambda m:m[1]+VERSION,template)
 # Start the existing code and JSON downloads together. No photo strategy or quality changes.
-boot_modules=['/site/desktop.js','/js/specification-measurements.js','/site/venues/resort.js','/site/venues/stay.js','/site/venues/chalet.js','/site/shared/views.js','/js/order-visit.js','/site/orders/native-orders.js','/site/orders/restaurant-inline.js','/js/guest-order-message.js']
+boot_modules=['/js/specification-measurements.js','/site/venues/resort.js','/site/venues/stay.js','/site/venues/chalet.js','/site/shared/views.js','/js/order-visit.js','/site/orders/native-orders.js','/site/orders/restaurant-inline.js','/js/guest-order-message.js']
 boot_data=['/site/catalog.json','/site/share-metadata.json','/site/guide-copy.json','/site/runtime-config.json']
 preloads='\n'.join('<link rel="modulepreload" href="'+path+'?v='+VERSION+'">' for path in boot_modules)
 preloads+='\n'+'\n'.join('<link rel="preload" as="fetch" crossorigin href="'+path+'?v='+VERSION+'">' for path in boot_data)

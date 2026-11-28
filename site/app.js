@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261129-desktop-details-v146';
-import { createChaletViews } from './venues/chalet.js?v=20261129-desktop-details-v146';
-import { createStayViews } from './venues/stay.js?v=20261129-desktop-details-v146';
-import { createSharedViews } from './shared/views.js?v=20261129-desktop-details-v146';
+import { createResortViews } from './venues/resort.js?v=20261129-original-layout-v147';
+import { createChaletViews } from './venues/chalet.js?v=20261129-original-layout-v147';
+import { createStayViews } from './venues/stay.js?v=20261129-original-layout-v147';
+import { createSharedViews } from './shared/views.js?v=20261129-original-layout-v147';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,10 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261129-desktop-details-v146';
-import '../js/specification-measurements.js?v=20261129-desktop-details-v146';
-import '../js/order-visit.js?v=20261129-desktop-details-v146';
-import { syncDesktopLayout } from './desktop.js?v=20261129-desktop-details-v146';
+  VERSION = '20261129-original-layout-v147';
+import '../js/specification-measurements.js?v=20261129-original-layout-v147';
+import '../js/order-visit.js?v=20261129-original-layout-v147';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -677,7 +676,6 @@ function renderMain() {
   bindView();
   warmServiceImages();
   resortOrders?.setContext(route);
-  syncDesktopLayout();
 }
 function destinations(...args) {
   return viewModules.shared.destinations(...args);
