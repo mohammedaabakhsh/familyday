@@ -31,12 +31,15 @@ async def main():
  for path,digest in manifest['protectedFiles'].items():assert hashlib.sha256((R/path).read_bytes()).hexdigest()==digest,path
  out['cleanupVerified']={'removedFiles':manifest['removedFileCount'],'removedBytes':manifest['removedBytes'],'protectedFiles':len(manifest['protectedFiles'])}
  originals=json.loads((R/'share-pages.json').read_text())+json.loads((R/'share-extras.json').read_text())
- cabin_previews={p:i['image'] for p,i in json.loads((S/'share-metadata.json').read_text()).items() if i.get('image') and re.fullmatch(r'/cabins/[^/]+/',p) and p!='/cabins/shared-garden/'}
+ share_copy=json.loads((S/'share-metadata.json').read_text())
+ cabin_previews={p:i['image'] for p,i in share_copy.items() if i.get('image') and re.fullmatch(r'/cabins/[^/]+/',p) and p!='/cabins/shared-garden/'}
  for item in originals:
-  h=Head();h.feed((R/item['path'].lstrip('/')/'index.html').read_text());assert h.meta['og:title']==item['title'] and h.meta['og:description']==item['description'],item['path'];assert h.meta['og:url']=='https://familydaystay.com'+item['path'];assert not h.images,item['path']
+  expected=share_copy.get(item['path'],item)
+  h=Head();h.feed((R/item['path'].lstrip('/')/'index.html').read_text());assert h.meta['og:title']==expected['title'] and h.meta['og:description']==expected['description'],item['path'];assert h.meta['og:url']=='https://familydaystay.com'+item['path']
   if item['path'] in cabin_previews:
+   u=next(u for u in catalog['units'] if u['path']==item['path']);assert len(h.images)==1 and h.images[0].get('src')==u['images'][0],item['path']
    assert h.meta['og:image']==h.meta['twitter:image']=='https://familydaystay.com'+cabin_previews[item['path']]['url'],item['path']
-  else:assert not any(k and k.startswith(('og:image','twitter:image')) for k in h.meta),item['path']
+  else:assert not h.images and not any(k and k.startswith(('og:image','twitter:image')) for k in h.meta),item['path']
  structured=json.loads((S/'structured-data.json').read_text())
  for path,refs in structured['routes'].items():
   page=(R/path.lstrip('/')/'index.html').read_text()
@@ -52,7 +55,9 @@ async def main():
    if '/services-guide/' in page.url:await page.locator('#guide-content.is-ready').wait_for(state='attached')
    elif '/stay/guest-services/' in page.url:await page.locator('body.stay-services-ready').wait_for()
    elif '/guest-services/' in page.url:await page.locator('#games-card:not([disabled])').wait_for()
-   else:await page.locator('#main h1').wait_for(state='attached')
+   else:
+    await page.locator('#main h1').wait_for(state='attached')
+    await page.locator('[data-initial-cabin]').wait_for(state='detached')
   for path in routes['routes']:
    await visit(path);assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),path
    if path in routes['nativeRoutes']:

@@ -1,0 +1,248 @@
+[
+  {
+    "path": "/",
+    "dpr": 1,
+    "originalBytes": 922186,
+    "selectedBytes": 151914,
+    "reductionPercent": 83.5,
+    "images": [
+      {
+        "source": "/imgs/panorama_2.webp",
+        "selected": "/site/media/responsive/98f911695432-384.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 160744,
+        "selectedBytes": 49334
+      },
+      {
+        "source": "/imgs/sec1_1.webp",
+        "selected": "/site/media/responsive/a31aed66e546-384.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 217464,
+        "selectedBytes": 54352
+      },
+      {
+        "source": "/imgs/chalet_2.webp?v=20261110-natural-photos-v1",
+        "selected": "/site/media/responsive/48974613e73f-384.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 543978,
+        "selectedBytes": 48228
+      }
+    ]
+  },
+  {
+    "path": "/resort/",
+    "dpr": 1,
+    "originalBytes": 160744,
+    "selectedBytes": 49334,
+    "reductionPercent": 69.3,
+    "images": [
+      {
+        "source": "/imgs/panorama_2.webp",
+        "selected": "/site/media/responsive/98f911695432-384.webp",
+        "width": 350,
+        "height": 469,
+        "originalBytes": 160744,
+        "selectedBytes": 49334
+      }
+    ]
+  },
+  {
+    "path": "/cabins/dome-1/",
+    "dpr": 1,
+    "originalBytes": 1251436,
+    "selectedBytes": 254238,
+    "reductionPercent": 79.7,
+    "images": [
+      {
+        "source": "/imgs/dome_6.webp",
+        "selected": "/imgs/dome_6.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 152356,
+        "selectedBytes": 152356
+      },
+      {
+        "source": "/imgs/dome_1.webp",
+        "selected": "/site/media/responsive/82a6e12c3070-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 165560,
+        "selectedBytes": 16994
+      },
+      {
+        "source": "/imgs/dome_2.webp",
+        "selected": "/site/media/responsive/04c9b15a022b-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 161096,
+        "selectedBytes": 14068
+      },
+      {
+        "source": "/imgs/dome_3.webp",
+        "selected": "/site/media/responsive/5cff01844169-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 157914,
+        "selectedBytes": 14968
+      },
+      {
+        "source": "/imgs/dome_4.webp",
+        "selected": "/site/media/responsive/40a296192bff-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 168684,
+        "selectedBytes": 14552
+      },
+      {
+        "source": "/imgs/dome_5.webp",
+        "selected": "/site/media/responsive/e6d569df7b76-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 232028,
+        "selectedBytes": 16184
+      },
+      {
+        "source": "/imgs/dome_7.webp",
+        "selected": "/site/media/responsive/c82fdc21adb4-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 121764,
+        "selectedBytes": 13474
+      },
+      {
+        "source": "/imgs/dome_8.webp",
+        "selected": "/site/media/responsive/617f5e6c193d-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 92034,
+        "selectedBytes": 11642
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "dpr": 2,
+    "originalBytes": 922186,
+    "selectedBytes": 521668,
+    "reductionPercent": 43.4,
+    "images": [
+      {
+        "source": "/imgs/panorama_2.webp",
+        "selected": "/imgs/panorama_2.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 160744,
+        "selectedBytes": 160744
+      },
+      {
+        "source": "/imgs/sec1_1.webp",
+        "selected": "/site/media/responsive/a31aed66e546-768.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 217464,
+        "selectedBytes": 193140
+      },
+      {
+        "source": "/imgs/chalet_2.webp?v=20261110-natural-photos-v1",
+        "selected": "/site/media/responsive/48974613e73f-768.webp",
+        "width": 348,
+        "height": 132,
+        "originalBytes": 543978,
+        "selectedBytes": 167784
+      }
+    ]
+  },
+  {
+    "path": "/resort/",
+    "dpr": 2,
+    "originalBytes": 160744,
+    "selectedBytes": 160744,
+    "reductionPercent": 0.0,
+    "images": [
+      {
+        "source": "/imgs/panorama_2.webp",
+        "selected": "/imgs/panorama_2.webp",
+        "width": 350,
+        "height": 469,
+        "originalBytes": 160744,
+        "selectedBytes": 160744
+      }
+    ]
+  },
+  {
+    "path": "/cabins/dome-1/",
+    "dpr": 2,
+    "originalBytes": 1251436,
+    "selectedBytes": 254238,
+    "reductionPercent": 79.7,
+    "images": [
+      {
+        "source": "/imgs/dome_6.webp",
+        "selected": "/imgs/dome_6.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 152356,
+        "selectedBytes": 152356
+      },
+      {
+        "source": "/imgs/dome_1.webp",
+        "selected": "/site/media/responsive/82a6e12c3070-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 165560,
+        "selectedBytes": 16994
+      },
+      {
+        "source": "/imgs/dome_2.webp",
+        "selected": "/site/media/responsive/04c9b15a022b-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 161096,
+        "selectedBytes": 14068
+      },
+      {
+        "source": "/imgs/dome_3.webp",
+        "selected": "/site/media/responsive/5cff01844169-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 157914,
+        "selectedBytes": 14968
+      },
+      {
+        "source": "/imgs/dome_4.webp",
+        "selected": "/site/media/responsive/40a296192bff-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 168684,
+        "selectedBytes": 14552
+      },
+      {
+        "source": "/imgs/dome_5.webp",
+        "selected": "/site/media/responsive/e6d569df7b76-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 232028,
+        "selectedBytes": 16184
+      },
+      {
+        "source": "/imgs/dome_7.webp",
+        "selected": "/site/media/responsive/c82fdc21adb4-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 121764,
+        "selectedBytes": 13474
+      },
+      {
+        "source": "/imgs/dome_8.webp",
+        "selected": "/site/media/responsive/617f5e6c193d-192.webp",
+        "width": 51,
+        "height": 47,
+        "originalBytes": 92034,
+        "selectedBytes": 11642
+      }
+    ]
+  }
+]

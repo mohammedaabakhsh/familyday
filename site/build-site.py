@@ -46,6 +46,11 @@ COPY['stayService']=SERVICES['stay']['slide']
 
 # A generated index of existing public service links and photo references; no second price catalogue.
 RUNTIME=json.loads((SITE/'runtime-config.json').read_text())
+responsive_file=SITE/'responsive-media.json'
+if responsive_file.exists():
+ RESPONSIVE=json.loads(responsive_file.read_text())['images']
+ RUNTIME['responsiveImages']={src:{'width':data['width'],'variants':[{'src':v['src'],'width':v['width']} for v in data['variants']]} for src,data in RESPONSIVE.items() if data['variants']}
+ (SITE/'runtime-config.json').write_text(json.dumps(RUNTIME,ensure_ascii=False,indent=2)+'\n')
 order_links={}
 for service in CATALOG['services']:
  if service['id'] not in ['menu','water','games','cinema','hospitality','coordination','dining','seating','extras']:continue
@@ -134,9 +139,24 @@ for path in CONFIG['rootRoutes']:
  page=re.sub(r'<body[^>]*>','<body class="'+('destination-flow' if path=='/' else 'complete-flow')+'">',page)
  # Discover the original first image before application/data execution, without changing image loading attributes.
  unit=next((u for u in CATALOG['units'] if u['path']==path),None)
+ if unit and path in CABIN_SHARE_PATHS:
+  # The same visible name/description is available before JS and without JS.
+  # The application replaces this initial view, so it never creates a second h1.
+  name=html.escape(unit['name']);audience=html.escape(unit['suitable'])
+  description=''.join('<p>'+html.escape(line)+'</p>' for line in unit['description'].splitlines() if line)
+  first=html.escape(unit['images'][0],quote=True)
+  initial='<div class="view"><div class="detail-layout" data-initial-cabin><section class="detail-gallery" aria-label="صور الإقامة"><div class="gallery"><div class="gallery-photo"><img src="'+first+'" alt="'+name+'" fetchpriority="high"></div></div><div class="thumbnails" style="height:72px" aria-hidden="true"></div></section><section class="detail-copy"><span class="eyebrow">منتجع يوم العائلة</span><h1>'+name+' <span class="suitability-inline">('+audience+')</span></h1><div class="description">'+description+'</div></section></div></div>'
+  page=re.sub(r'(<main\b[^>]*>).*?(</main>)',lambda m:m[1]+initial+m[2],page,count=1,flags=re.S)
+  page=re.sub(r'<body[^>]*>','<body class="complete-flow resort-scope resort-unit">',page,count=1)
  first_image=unit['images'][0] if unit else landing_images.get(path)
  if first_image:
-  page=page.replace('</head>','<link rel="preload" as="image" fetchpriority="high" data-page-href="'+html.escape(first_image,quote=True)+'"><script>document.currentScript.previousElementSibling.href=document.currentScript.previousElementSibling.dataset.pageHref;</script>\n</head>')
+  responsive=RUNTIME.get('responsiveImages',{}).get(first_image.split('?')[0]) if not unit else None
+  image_hints=''
+  if responsive:
+   srcset=', '.join(v['src']+' '+str(v['width'])+'w' for v in responsive['variants'])+', '+first_image+' '+str(responsive['width'])+'w'
+   sizes='(min-width: 1000px) '+('680px' if path=='/' else '900px')+', calc(100vw - 40px)'
+   image_hints=' imagesrcset="'+html.escape(srcset,quote=True)+'" imagesizes="'+sizes+'"'
+  page=page.replace('</head>','<link rel="preload" as="image" fetchpriority="high" data-page-href="'+html.escape(first_image,quote=True)+'"'+image_hints+'><script>document.currentScript.previousElementSibling.href=document.currentScript.previousElementSibling.dataset.pageHref;</script>\n</head>')
  write(ROOT/path.lstrip('/')/'index.html',metadata(page,path,SHARES[path]));native.append(path)
 # Previously shared preview URLs are compatibility entries, not a second deployed guide.
 for path in CONFIG['rootRoutes']:

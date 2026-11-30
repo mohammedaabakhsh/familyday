@@ -1,26 +1,26 @@
 // Shared guide views: identical components across destinations.
 export function createSharedViews(context) {
   function destinations() {
-    const { catalog, icon, labels, prefix, safe, unit } = context;
-    return `<div class="destination-picker all-destinations"><button type="button" class="icon-button destination-share" data-share="/" aria-label="مشاركة صفحة اختر وجهتك">${icon('share')}</button><div class="destination-intro"><div class="destination-brand"><img src="/site/brand/logo-original.png" alt="شعار يوم العائلة" width="400" height="400" fetchpriority="high"></div><p class="destination-promise entry-shimmer">خصوصية تليق بكم… وراحة تستحقونها</p><h1>اختر وجهتك</h1><p class="destination-description">تعرّف على تفاصيل كل وجهة واختر ما يناسبك</p></div>${[
+    const { catalog, icon, labels, out, prefix, responsiveImageAttrs, safe, unit } = context;
+    return `<div class="destination-picker all-destinations"><button type="button" class="icon-button destination-share" data-share="/" aria-label="مشاركة صفحة اختاروا وجهتكم">${icon('share')}</button><div class="destination-intro"><div class="destination-brand"><img src="/site/brand/logo-original.png" alt="شعار يوم العائلة" width="400" height="400" fetchpriority="high"></div><p class="destination-promise entry-shimmer">خصوصية تليق بكم… وراحة تستحقونها</p><h1>اختاروا وجهتكم</h1><p class="destination-description">تعرّفوا على تفاصيل كل وجهة واختاروا ما يناسبكم</p></div>${[
       ['resort', '/imgs/panorama_2.webp', 'أكواخ خاصة · مسابح مستقلة · حديقة مشتركة'],
       ['stay', '/imgs/sec1_1.webp', 'قسمان مستقلان · مسابح كبيرة · للتجمعات الكبيرة'],
       ['chalet', unit(30).images[0], 'شاليه من دورين · مسبح أطفال · مجلس مستقل'],
     ]
       .map(
         ([v, img, desc]) =>
-          `<a class="destination-card" href="${prefix('/' + v + '/')}"><img src="${img}" alt="${labels[v]}" loading="eager"><span class="destination-card-copy"><span class="eyebrow">${safe(catalog.venues[v].location)}</span><strong>${labels[v]}</strong><span class="destination-features">${desc}</span></span>${icon('arrow')}</a>`,
+          `<a class="destination-card" href="${prefix('/' + v + '/')}"><img src="${img}" ${responsiveImageAttrs(img, '(min-width: 1000px) 680px, calc(100vw - 40px)')} alt="${labels[v]}" loading="eager"><span class="destination-card-copy"><span class="eyebrow">${safe(catalog.venues[v].location)}</span><strong>${labels[v]}</strong><span class="destination-features">${desc}</span></span>${icon('arrow')}</a>`,
       )
-      .join('')}<p class="destination-preview-note">يوم العائلة</p></div>`;
+      .join('')}<footer class="destination-footer"><span class="destination-city">جدة</span><nav class="destination-social" aria-label="حسابات يوم العائلة">${catalog.venues.resort.social.map(url => out(url, icon(url.includes('instagram') ? 'instagram' : 'snapchat') + '<span class="sr-only">' + (url.includes('instagram') ? 'إنستجرام' : 'سناب شات') + '</span>', 'destination-social-link')).join('')}${out('https://wa.me/' + catalog.venues.resort.phone.replace(/\D/g, ''), icon('whatsapp') + '<span class="sr-only">واتساب</span>', 'destination-social-link')}</nav></footer></div>`;
   }
 
   function venueHome(stay) {
-    const { icon, safe, unitsFor, venue } = context;
+    const { guideCopy, icon, responsiveImageAttrs, safe, unitsFor, venue } = context;
 
     const u = unitsFor()[0];
-    const intro = stay
+    const intro = guideCopy.venueIntros[stay ? 'stay' : 'chalet'] || (stay
       ? ['قسمان مستقلان بمداخل ومرافق خاصة', 'ومساحات واسعة لجمعات الأهل والأصدقاء']
-      : ['شاليه من دورين بمجلس مستقل بمدخل خاص', 'وغرفة ألعاب ومسبح أطفال بزحليقة مزدوجة'];
+      : ['شاليه من دورين بمجلس مستقل بمدخل خاص', 'وغرفة ألعاب ومسبح أطفال بزحليقة مزدوجة']);
     const facts = stay
       ? [
           ['home', 'قسمان مستقلان'],
@@ -32,7 +32,7 @@ export function createSharedViews(context) {
           ['users', `حتى ${u.guests} ضيفًا`],
           ['water', 'مسبح أطفال'],
         ];
-    return `<div class="venue-overview resort-overview venue-guide-overview"><section class="resort-intro"><h1>دليلكم ل${safe(venue().name)}</h1><p><span>${intro[0]}</span><br><span>${intro[1]}</span></p></section><section class="hero"><img src="${safe(u.images[0])}" alt="${safe(venue().name)}" fetchpriority="high"><div class="hero-content"><span class="eyebrow">${icon('pin')}${safe(venue().location)}</span><p>خصوصية تليق بكم وراحة تستحقونها</p></div></section><div class="facts-strip">${facts.map(([i, t]) => `<div>${icon(i)}<span>${safe(t)}</span></div>`).join('')}</div>${stay ? '<div class="venue-footnotes"><p>يمكن استقبال حتى 70 ضيفًا لكل قسم برسوم إضافية</p></div>' : '<p class="venue-footnote">يمكن استقبال حتى 25 ضيفًا برسوم إضافية</p>'}</div>`;
+    return `<div class="venue-overview resort-overview venue-guide-overview"><section class="resort-intro"><h1>${safe(venue().name)}</h1><p><span>${intro[0]}</span><br><span>${intro[1]}</span></p></section><section class="hero"><img src="${safe(u.images[0])}" ${responsiveImageAttrs(u.images[0], '(min-width: 1000px) 900px, calc(100vw - 40px)')} alt="${safe(venue().name)}" fetchpriority="high"><div class="hero-content"><span class="eyebrow">${icon('pin')}${safe(venue().location)}</span></div></section><div class="facts-strip">${facts.map(([i, t]) => `<div>${icon(i)}<span>${safe(t)}</span></div>`).join('')}</div>${stay ? '<div class="venue-footnotes"><p>يمكن استقبال حتى 70 ضيفًا لكل قسم برسوم إضافية</p></div>' : '<p class="venue-footnote">يمكن استقبال حتى 25 ضيفًا برسوم إضافية</p>'}</div>`;
   }
 
   function venueContact() {
@@ -44,7 +44,7 @@ export function createSharedViews(context) {
   <div class="page-heading"><h1>الموقع والتواصل</h1></div>
   ${out(v.map, icon('pin') + '<span>موقع ' + safe(labels[route.venue]) + '<small>' + safe(v.location) + '</small></span>' + icon('arrow'), 'quick-link resort-location-link')}
   <div class="resort-booking-group">
-   ${out(links.booking, 'احجز عبر الموقع ' + icon('arrow'), 'button primary wide resort-booking-link')}
+   ${out(links.booking, 'احجزوا عبر الموقع ' + icon('arrow'), 'button primary wide resort-booking-link')}
    <div class="resort-apps" role="group" aria-label="تحميل تطبيق يوم العائلة">${out(links.iphone, icon('apple', 'solid-icon') + '<span><strong>تطبيق iPhone</strong><small>App Store</small></span>', 'resort-app-link')}${out(links.android, icon('android') + '<span><strong>تطبيق Android</strong><small>Google Play</small></span>', 'resort-app-link')}</div>
   </div>
   ${
@@ -57,8 +57,8 @@ export function createSharedViews(context) {
           'explore-link resort-information-faq',
         )
   }
-  <section class="resort-contact-help" aria-labelledby="resort-contact-help-title"><h2 id="resort-contact-help-title">نحن بخدمتك</h2><p>تواصل معنا لأي استفسار أو مساعدة</p><div class="resort-contact-actions">${out('https://wa.me/' + v.phone.replace(/\D/g, ''), icon('whatsapp') + 'تواصل عبر واتساب', 'button outline')}<a class="button outline" href="tel:${safe(v.phone)}">${icon('phone')}اتصال هاتفي</a></div></section>
-  <footer class="resort-contact-footer"><div class="resort-review-row"><p>زرتنا؟ شاركنا تقييمك</p>${out(links.review, icon('star') + 'قيّم تجربتك', 'resort-rating-link')}</div><section class="resort-contact-social"><h2 class="sr-only">تابعنا</h2><nav class="social-links" aria-label="حسابات ${safe(v.name)}">${v.social
+  <section class="resort-contact-help" aria-labelledby="resort-contact-help-title"><h2 id="resort-contact-help-title">نحن بخدمتكم</h2><p>تواصلوا معنا لأي استفسار أو مساعدة</p><div class="resort-contact-actions">${out('https://wa.me/' + v.phone.replace(/\D/g, ''), icon('whatsapp') + 'تواصلوا عبر واتساب', 'button outline')}<a class="button outline" href="tel:${safe(v.phone)}">${icon('phone')}اتصال هاتفي</a></div></section>
+  <footer class="resort-contact-footer"><div class="resort-review-row"><p>زرتمونا؟ شاركونا تقييمكم</p>${out(links.review, icon('star') + 'قيّموا تجربتكم', 'resort-rating-link')}</div><section class="resort-contact-social"><h2 class="sr-only">تابعونا</h2><nav class="social-links" aria-label="حسابات ${safe(v.name)}">${v.social
     .map((url) => {
       const instagram = url.includes('instagram');
       return out(
@@ -75,8 +75,8 @@ export function createSharedViews(context) {
   }
 
   function gallery(u) {
-    const { icon, photoIndex, safe } = context;
-    return `<div class="gallery"><button class="gallery-photo" data-lightbox-unit="${u.id}" aria-label="تكبير الصورة"><img id="gallery-image" src="${safe(u.images[photoIndex])}" alt="${safe(u.labels[photoIndex] || u.name)}" fetchpriority="high"></button><button class="gallery-control previous" data-photo="-1" aria-label="الصورة السابقة">${icon('right')}</button><button class="gallery-control next" data-photo="1" aria-label="الصورة التالية">${icon('left')}</button><div class="gallery-caption"><span id="gallery-label">${safe(u.labels[photoIndex] || u.name)}</span><span class="count" id="gallery-count">${photoIndex + 1} / ${u.images.length}</span></div></div><div class="thumbnails">${u.images.map((src, i) => `<button data-thumbnail="${i}" aria-label="${safe(u.labels[i] || 'الصورة ' + (i + 1))}" aria-pressed="${photoIndex === i}"><img src="${safe(src)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+    const { icon, photoIndex, responsiveImageAttrs, safe } = context;
+    return `<div class="gallery"><button class="gallery-photo" data-lightbox-unit="${u.id}" aria-label="تكبير الصورة"><img id="gallery-image" src="${safe(u.images[photoIndex])}" alt="${safe(u.labels[photoIndex] || u.name)}" fetchpriority="high"></button><button class="gallery-control previous" data-photo="-1" aria-label="الصورة السابقة">${icon('right')}</button><button class="gallery-control next" data-photo="1" aria-label="الصورة التالية">${icon('left')}</button><div class="gallery-caption"><span id="gallery-label">${safe(u.labels[photoIndex] || u.name)}</span><span class="count" id="gallery-count">${photoIndex + 1} / ${u.images.length}</span></div></div><div class="thumbnails">${u.images.map((src, i) => `<button data-thumbnail="${i}" aria-label="${safe(u.labels[i] || 'الصورة ' + (i + 1))}" aria-pressed="${photoIndex === i}"><img src="${safe(src)}" ${responsiveImageAttrs(src, '57px')} alt="" loading="lazy"></button>`).join('')}</div>`;
   }
 
   function specificationIcon(title) {

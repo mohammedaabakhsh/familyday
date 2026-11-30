@@ -13,12 +13,12 @@
       "cardIntro": "خيارات تناسب عدد ضيوفكم",
       "advanceNote": "يُرجى طلب طاولة الطعام مسبقًا لإتاحة الوقت الكافي لتجهيزها لكم",
       "help": {
-        "title": "تحتاج مساعدة؟",
+        "title": "تحتاجون مساعدة؟",
         "description": "تواصلوا معنا لاختيار الطاولة المناسبة لكم",
         "phone": "966537009217"
       },
-      "orderLabel": "اطلب هذه الطاولة",
-      "orderHint": "اختر عدد الأشخاص ونوع التجهيز، ثم اضغط «اطلب هذه الطاولة»",
+      "orderLabel": "اطلبوا هذه الطاولة",
+      "orderHint": "اختاروا عدد الأشخاص ونوع التجهيز، ثم اضغطوا «اطلبوا هذه الطاولة»",
       "shareDescription": "طاولة الطعام تجمعكم في المساحة الخارجية الخاصة بالكوخ",
       "image": "/site/media/service-68b7cdf57e8c.webp",
       "originalImage": "/imgs/tawilat_1.webp?v=20261110-natural-photos-v1",
@@ -33,7 +33,7 @@
       "title": "الألعاب الترفيهية",
       "intro": "استمتعوا بوقتكم مع ألعابنا الترفيهية",
       "cardIntro": "بوكس ألعاب أو طاولة مع البوكس",
-      "orderLabel": "اطلب الألعاب الترفيهية",
+      "orderLabel": "اطلبوا الألعاب الترفيهية",
       "image": "/site/media/service-c6afc21e9234.webp",
       "originalImage": "/imgs/tarfihi_1.webp?v=20261110-natural-photos-v1",
       "size": [
@@ -47,7 +47,7 @@
       "title": "الألعاب المائية",
       "intro": "استمتعوا بألعاب مائية للكبار والأطفال",
       "cardIntro": "ألعاب مائية للكبار والأطفال",
-      "orderLabel": "اطلب الألعاب المائية",
+      "orderLabel": "اطلبوا الألعاب المائية",
       "portalSharePath": "/guest-services/water/"
     },
     "cinema": {
@@ -57,11 +57,11 @@
       "cardIntro": "استمتعوا بتجربة سينما في مساحتكم الخاصة",
       "advanceNote": "يُرجى طلب جلسة السينما مسبقًا لإتاحة الوقت الكافي لتجهيزها لكم",
       "help": {
-        "title": "تحتاج مساعدة؟",
+        "title": "تحتاجون مساعدة؟",
         "description": "تواصلوا معنا لترتيب جلسة السينما المناسبة لكم",
         "phone": "966537009217"
       },
-      "orderLabel": "اطلب هذه الجلسة",
+      "orderLabel": "اطلبوا هذه الجلسة",
       "shareDescription": "جلسة سينما خارجية في المساحة الخاصة بالكوخ",
       "image": "/site/media/service-7d2ca2d506cd.webp",
       "originalImage": "/imgs/coordination/complete/13-lighting-v4.webp",
@@ -76,7 +76,7 @@
       "title": "الضيافة",
       "intro": "اختاروا باقة الضيافة المناسبة لكم",
       "cardIntro": "اختاروا باقة الضيافة المناسبة لكم",
-      "orderLabel": "اطلب الضيافة",
+      "orderLabel": "اطلبوا الضيافة",
       "portalSharePath": "/guest-services/hospitality/"
     },
     "coordination": {
@@ -86,7 +86,7 @@
       "cardIntro": "تجهيزات متكاملة لمناسباتكم",
       "advanceNote": "يُرجى طلب الباقة مسبقًا لإتاحة الوقت الكافي لتجهيزها لكم",
       "help": {
-        "title": "تحتاج مساعدة؟",
+        "title": "تحتاجون مساعدة؟",
         "description": "تواصلوا معنا لاختيار التنسيق المناسب لكم",
         "phone": "966537009217"
       },
@@ -106,7 +106,7 @@
       "cardIntro": "جلسات تجمعكم في مساحتكم الخارجية الخاصة",
       "advanceNote": "يُرجى طلب الجلسة مسبقًا لإتاحة الوقت الكافي لتجهيزها لكم",
       "help": {
-        "title": "تحتاج مساعدة؟",
+        "title": "تحتاجون مساعدة؟",
         "description": "تواصلوا معنا لاختيار جلسة مناسبة لكم",
         "phone": "966537009217"
       },
@@ -124,7 +124,7 @@
       "title": "طلبات إضافية",
       "intro": "مستلزمات تحتاجونها أثناء الإقامة",
       "cardIntro": "مستلزمات تحتاجونها أثناء الإقامة",
-      "orderLabel": "اطلب هذه المستلزمات",
+      "orderLabel": "اطلبوا هذه المستلزمات",
       "portalSharePath": "/guest-services/extras/"
     }
   },
@@ -134,7 +134,7 @@
       "title": "الألعاب المائية",
       "intro": "استمتعوا بألعاب مائية للكبار والأطفال",
       "cardIntro": "ألعاب مائية للكبار والأطفال",
-      "orderLabel": "اطلب الألعاب المائية",
+      "orderLabel": "اطلبوا الألعاب المائية",
       "portalSharePath": "/chalet/guest-services/water/"
     },
     "games": {
@@ -142,7 +142,7 @@
       "title": "الألعاب الترفيهية",
       "intro": "استمتعوا بوقتكم مع ألعابنا الترفيهية",
       "cardIntro": "بوكس الألعاب الترفيهية",
-      "orderLabel": "اطلب الألعاب الترفيهية",
+      "orderLabel": "اطلبوا الألعاب الترفيهية",
       "image": "/site/media/service-c6afc21e9234.webp",
       "originalImage": "/imgs/tarfihi_1.webp?v=20261110-natural-photos-v1",
       "size": [

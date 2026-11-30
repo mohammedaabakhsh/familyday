@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261130-cabin-share-v150';
-import { createChaletViews } from './venues/chalet.js?v=20261130-cabin-share-v150';
-import { createStayViews } from './venues/stay.js?v=20261130-cabin-share-v150';
-import { createSharedViews } from './shared/views.js?v=20261130-cabin-share-v150';
+import { createResortViews } from './venues/resort.js?v=20261130-approved-review-v151';
+import { createChaletViews } from './venues/chalet.js?v=20261130-approved-review-v151';
+import { createStayViews } from './venues/stay.js?v=20261130-approved-review-v151';
+import { createSharedViews } from './shared/views.js?v=20261130-approved-review-v151';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261130-cabin-share-v150';
-import '../js/specification-measurements.js?v=20261130-cabin-share-v150';
-import '../js/order-visit.js?v=20261130-cabin-share-v150';
+  VERSION = '20261130-approved-review-v151';
+import '../js/specification-measurements.js?v=20261130-approved-review-v151';
+import '../js/order-visit.js?v=20261130-approved-review-v151';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -125,7 +125,7 @@ const safe = (s) => esc(digit(roomWording(s)));
 const unit = (id) => catalog.units.find((u) => u.id === Number(id));
 const currentUnit = () => catalog.units.find((u) => u.path === route.path);
 const explorationTitle = (u) =>
-  'استكشف مرافق ' +
+  'استكشفوا مرافق ' +
   (u?.venue === 'chalet' ? 'الشاليه' : (u?.name || 'الكوخ').replace(/\s+[12]$/, '')) +
   ' من الداخل';
 const explorationUnit = () =>
@@ -163,6 +163,14 @@ const guests = (n) => (n === 2 ? 'حتى ضيفين' : `حتى ${n} ${n >= 3 && 
 // Shared Arabic measurement presentation, including illustrated maps.
 const specificationText = (text) => window.FD_MEASUREMENTS.formatEscaped(safe(text));
 const rooms = (n) => (n === 1 ? 'غرفة واحدة' : n === 2 ? 'غرفتان' : `${n} غرف`);
+// Only display-file selection changes; src, object-fit, layout and zoom stay original.
+function responsiveImageAttrs(src, sizes) {
+  const image = runtimeConfig.responsiveImages?.[String(src).split('?')[0]];
+  if (!image?.variants.length) return '';
+  const choices = image.variants.map(v => `${v.src} ${v.width}w`);
+  choices.push(`${src} ${image.width}w`);
+  return `srcset="${safe(choices.join(', '))}" sizes="${safe(sizes)}"`;
+}
 const heading = (title, description = '') =>
   `<div class="page-heading">${['chalet', 'stay'].includes(route.venue) || ['services', 'guest', 'guide'].includes(route.type) ? '' : `<span class="eyebrow">${icon('pin')}${safe(venue().location)}</span>`}<h1>${safe(title)}</h1>${description ? `<p>${safe(description)}</p>` : ''}</div>`;
 function toast(t) {
@@ -206,7 +214,7 @@ async function share(path, title) {
       if (error.name === 'AbortError') return;
     }
   }
-  toast((await copyShareLink(target)) ? 'تم نسخ الرابط' : 'تعذر النسخ؛ يمكنك نسخ الرابط من شريط العنوان');
+  toast((await copyShareLink(target)) ? 'تم نسخ الرابط' : 'تعذر النسخ؛ يمكنكم نسخ الرابط من شريط العنوان');
 }
 const NAV_KEY = 'familyday.live.navigation.v6';
 let activeEntryId = null,
@@ -286,7 +294,7 @@ function labelForURL(value) {
   if (path === '/cabins/') return 'الأكواخ';
   if (path === '/stay/sections/') return 'القسمان';
   if (path === '/resort-map/') return 'الخريطة';
-  if (path === '/chalet-map/') return 'استكشف الشاليه';
+  if (path === '/chalet-map/') return 'استكشفوا الشاليه';
   if (path.endsWith('/compare/')) return 'المقارنة';
   if (path.endsWith('/contact/')) return 'الموقع والتواصل';
   if (path.endsWith('/faq/')) return 'الأسئلة الشائعة';
@@ -295,7 +303,7 @@ function labelForURL(value) {
   if (path === '/services/') return 'خدمات المنتجع';
   if (path === '/chalet/services/') return 'خدمات الشاليه';
   if (path === '/stay/services/') return 'خدمات الاستراحة';
-  if (path.includes('guest-services')) return 'خدمات إقامتك';
+  if (path.includes('guest-services')) return 'خدمات إقامتكم';
   const uinfo = catalog.units.find((u) => u.path === path);
   if (uinfo) return uinfo.name;
   const sinfo = catalog.services.find(
@@ -923,7 +931,7 @@ function tour() {
 }
 
 function unavailable() {
-  return `<div class="error-state"><h1>الصفحة غير موجودة</h1><p>اختر وجهتك للمتابعة</p>${link('/', 'الوجهات', 'button primary')}</div>`;
+  return `<div class="error-state"><h1>الصفحة غير موجودة</h1><p>اختاروا وجهتكم للمتابعة</p>${link('/', 'الوجهات', 'button primary')}</div>`;
 }
 function bindView() {
   bindServiceDirectory();
@@ -1115,12 +1123,21 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
+  if (b.hasAttribute('data-compare-couples')) {
+    const paths = ['/cabins/dome-1/', '/cabins/dome-2/', '/cabins/pyramid/'];
+    compare.clear();
+    unitsFor('resort').filter(u => paths.includes(u.path)).forEach(u => compare.add(u.id));
+    renderMain();
+    $('[data-compare-couples]')?.focus({ preventScroll: true });
+    saveView();
+    return;
+  }
   if (b.hasAttribute('data-card-compare')) {
     const id = Number(b.dataset.cardCompare);
     if (compare.has(id)) compare.delete(id);
     else {
       if (compare.size >= 3) {
-        toast('اختر حتى 3 أكواخ');
+        toast('اختاروا حتى 3 أكواخ');
         return;
       }
       compare.add(id);
@@ -1189,7 +1206,7 @@ document.addEventListener('change', (e) => {
     if (t.checked) {
       if (compare.size >= 3) {
         t.checked = false;
-        toast('اختر حتى 3 أكواخ');
+        toast('اختاروا حتى 3 أكواخ');
         return;
       }
       compare.add(id);
@@ -1320,6 +1337,7 @@ const viewContext = {
   },
   prefix,
   reviewedGuide,
+  responsiveImageAttrs,
   roomWording,
   rooms,
   get route() {

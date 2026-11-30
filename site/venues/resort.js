@@ -1,23 +1,23 @@
 // resort destination: approved views, separate from shared navigation and requests.
 export function createResortViews(context) {
   function resortHome() {
-    const { guideCopy, icon, out, safe, unit, venue } = context;
-    return `<div class="venue-overview resort-overview"><section class="resort-intro"><h1>دليلكم لمنتجع يوم العائلة</h1><p><span>منتجع بأكواخ متنوعة للأزواج والعائلات</span><br><span>ومساحات خاصة لجمعات الأهل والأصدقاء</span></p></section><section class="hero"><img src="${safe(unit(10).images[0])}" alt="منتجع يوم العائلة" fetchpriority="high"><div class="hero-content"><span class="eyebrow">${icon('pin')}${safe(venue().location)}</span><p>خصوصية تليق بكم وراحة تستحقونها</p></div></section><div class="facts-strip">${[
-      ['home', '12 من الأكواخ الخاصة'],
+    const { guideCopy, icon, out, responsiveImageAttrs, safe, unit, venue } = context;
+    return `<div class="venue-overview resort-overview"><section class="resort-intro"><h1>${safe(venue().name)}</h1><p>${guideCopy.venueIntros.resort.map(t => `<span>${safe(t)}</span>`).join('<br>')}</p></section><section class="hero"><img src="${safe(unit(10).images[0])}" ${responsiveImageAttrs(unit(10).images[0], '(min-width: 1000px) 900px, calc(100vw - 40px)')} alt="منتجع يوم العائلة" fetchpriority="high"><div class="hero-content"><span class="eyebrow">${icon('pin')}${safe(venue().location)}</span></div></section><div class="facts-strip">${[
+      ['home', '12 كوخًا خاصًا'],
       ['spark', 'حديقة مشتركة'],
       ['water', 'مسابح خاصة'],
     ]
       .map(([i, t]) => `<div>${icon(i)}<span>${t}</span></div>`)
       .join(
         '',
-      )}</div>${out(guideCopy.resortReviews.url, '<span class="review-stars" aria-hidden="true">★★★★<span class="review-partial">★</span></span><span><bdi>4.7</bdi> من 5</span><span>شاهد تقييماتنا على Google</span>', 'resort-reviews')}</div>`;
+      )}</div>${out(guideCopy.resortReviews.url, '<span class="review-stars" aria-hidden="true">★★★★<span class="review-partial">★</span></span><span><bdi>4.7</bdi> من 5</span><span>شاهد تقييماتنا (<bdi>' + safe(guideCopy.resortReviews.reviewCount.toLocaleString('en-US')) + '</bdi>)</span>', 'resort-reviews')}</div>`;
   }
 
   function resortCard(u) {
-    const { compare, explorationTitle, guests, icon, link, prefix, rooms, safe } = context;
+    const { compare, explorationTitle, guests, icon, link, prefix, responsiveImageAttrs, rooms, safe } = context;
     const garden = u.id === 11,
       feature = u.raw?.bath?.summary || '';
-    return `<article class="unit-card resort-unit-card ${garden ? 'garden-card' : ''}" data-unit-id="${u.id}"><a class="card-photo" href="${prefix(u.path)}" aria-label="التفاصيل والصور — ${safe(u.name)}"><img src="${safe(u.images[0])}" alt="${safe(u.name)}" loading="lazy"></a><div class="card-copy"><div class="card-title-row"><h3>${safe(u.name)}</h3><span class="card-audience">${garden ? 'لجميع الضيوف' : safe(u.suitable)}</span></div><div class="card-facts">${garden ? `<span>${icon('spark')}ألعاب أطفال وشاشة عرض مشتركة</span>` : `<span>${icon('users')}${guests(u.guests)}</span><span>${icon('bed')}${rooms(u.rooms)}</span>${feature ? `<span class="card-feature">${icon('bath')}${safe(feature)}</span>` : ''}`}</div><div class="card-actions">${link(u.path, 'التفاصيل والصور', 'button primary card-details')}${garden ? '' : `<button type="button" class="button outline card-compare" data-card-compare="${u.id}" aria-label="${compare.has(u.id) ? 'إزالة' : 'إضافة'} ${safe(u.name)} ${compare.has(u.id) ? 'من المقارنة' : 'للمقارنة'}" aria-pressed="${compare.has(u.id)}">${compare.has(u.id) ? 'تم الاختيار' : 'قارن'}</button>`}${garden ? `<button type="button" class="button outline card-explore" data-virtual="${safe(u.tour)}">استكشف الحديقة من الداخل ${icon('arrow')}</button>` : link(u.tour, `<span>${safe(explorationTitle(u))}</span>${icon('arrow')}`, 'button outline card-explore')}</div></div></article>`;
+    return `<article class="unit-card resort-unit-card ${garden ? 'garden-card' : ''}" data-unit-id="${u.id}"><a class="card-photo" href="${prefix(u.path)}" aria-label="التفاصيل والصور — ${safe(u.name)}"><img src="${safe(u.images[0])}" ${responsiveImageAttrs(u.images[0], '(min-width: 1000px) 400px, calc(100vw - 62px)')} alt="${safe(u.name)}" loading="lazy"></a><div class="card-copy"><div class="card-title-row"><h3>${safe(u.name)}</h3><span class="card-audience">${garden ? 'لجميع الضيوف' : safe(u.suitable)}</span></div><div class="card-facts">${garden ? `<span>${icon('spark')}ألعاب أطفال وشاشة عرض مشتركة</span>` : `<span>${icon('users')}${guests(u.guests)}</span><span>${icon('bed')}${rooms(u.rooms)}</span>${feature ? `<span class="card-feature">${icon('bath')}${safe(feature)}</span>` : ''}`}</div><div class="card-actions">${link(u.path, 'التفاصيل والصور', 'button primary card-details')}${garden ? '' : `<button type="button" class="button outline card-compare" data-card-compare="${u.id}" aria-label="${compare.has(u.id) ? 'إزالة' : 'إضافة'} ${safe(u.name)} ${compare.has(u.id) ? 'من المقارنة' : 'للمقارنة'}" aria-pressed="${compare.has(u.id)}">${compare.has(u.id) ? 'تم الاختيار' : 'قارنوا'}</button>`}${garden ? `<button type="button" class="button outline card-explore" data-virtual="${safe(u.tour)}">استكشفوا الحديقة من الداخل ${icon('arrow')}</button>` : link(u.tour, `<span>${safe(explorationTitle(u))}</span>${icon('arrow')}`, 'button outline card-explore')}</div></div></article>`;
   }
 
   function gardenCard() {
@@ -52,7 +52,7 @@ export function createResortViews(context) {
         : '';
     const arrow =
       '<svg class="svcs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
-    return `<section id="resort-service-directory" class="resort-service-directory" data-service-group="0" aria-labelledby="service-directory-title"><header class="svcs-header"><h1 id="service-directory-title" class="svcs-title">خدمات المنتجع</h1></header><div class="svcs-content"><nav class="faq-categories service-categories" aria-label="أقسام خدمات المنتجع">${guideCopy.resortServiceDirectory.map((group, index) => `<button type="button" data-service-group="${index}" aria-controls="directory-group-${index}" aria-pressed="${index === 0}">${safe(group.title)}</button>`).join('')}</nav>${guideCopy.resortServiceDirectory.map((group, index) => `<section id="directory-group-${index}" aria-labelledby="service-group-${index}" ${index ? 'hidden' : ''}><h2 id="service-group-${index}" class="sr-only">${safe(group.title)}</h2>${index === 0 ? restaurantGuide(serviceBy('menu'), { embedded: true }) : `${categoryNote(group)}<div class="svcs-grid">${group.items.map((item) => `<a class="svcs-card" href="${safe(serviceBy(item.id).path)}"><span class="svcs-copy"><span class="svcs-name">${safe(item.label)}</span>${item.description ? `<span class="svcs-description">${safe(item.description)}</span>` : ''}</span>${arrow}</a>`).join('')}</div>`}</section>`).join('')}</div></section>`;
+    return `<section id="resort-service-directory" class="resort-service-directory" data-service-group="" aria-labelledby="service-directory-title"><header class="svcs-header"><h1 id="service-directory-title" class="svcs-title">خدمات المنتجع</h1></header><div class="svcs-content"><nav class="faq-categories service-categories" aria-label="أقسام خدمات المنتجع">${guideCopy.resortServiceDirectory.map((group, index) => `<button type="button" data-service-group="${index}" aria-controls="directory-group-${index}" aria-pressed="false">${safe(group.title)}</button>`).join('')}</nav>${guideCopy.resortServiceDirectory.map((group, index) => `<section id="directory-group-${index}" aria-labelledby="service-group-${index}" hidden><h2 id="service-group-${index}" class="sr-only">${safe(group.title)}</h2>${index === 0 ? restaurantGuide(serviceBy('menu'), { embedded: true }) : `${categoryNote(group)}<div class="svcs-grid">${group.items.map((item) => `<a class="svcs-card" href="${safe(serviceBy(item.id).path)}"><span class="svcs-copy"><span class="svcs-name">${safe(item.label)}</span>${item.description ? `<span class="svcs-description">${safe(item.description)}</span>` : ''}</span>${arrow}</a>`).join('')}</div>`}</section>`).join('')}</div></section>`;
   }
 
   function bindServiceDirectory() {
@@ -69,7 +69,7 @@ export function createResortViews(context) {
         .querySelectorAll('.svcs-content>section')
         .forEach((panel, i) => (panel.hidden = String(i) !== group));
     };
-    select(navViews[activeEntryId]?.serviceGroup || root.dataset.serviceGroup || '0');
+    select(navViews[activeEntryId]?.serviceGroup ?? root.dataset.serviceGroup ?? '');
     root.querySelectorAll('button[data-service-group]').forEach(
       (button) =>
         (button.onclick = () => {
@@ -83,7 +83,7 @@ export function createResortViews(context) {
   function restaurantGuide(s, { embedded = false } = {}) {
     const { catalog, heading, icon, money, out, safe } = context;
     const phone = window.FD_GUEST_ORDER_MESSAGE?.copy.restaurant.phone || '966537006531';
-    return `<section class="restaurant-guide${embedded ? ' restaurant-directory-menu' : ''}">${embedded ? '' : heading(s.name, s.intro)}<div class="restaurant-hours restaurant-support-hours"><div class="restaurant-hours-line">${icon('clock')}<p>${safe(catalog.source.guestCatalog.restaurantHours)}</p></div><section class="restaurant-support" aria-labelledby="restaurant-help-title"><p id="restaurant-help-title" class="restaurant-help-title">تحتاج مساعدة في طلبك؟</p><div class="restaurant-support-actions">${out('https://wa.me/' + phone, icon('whatsapp') + 'واتساب', 'button outline')}<a class="button outline" href="tel:+${safe(phone)}" aria-label="اتصال بالمطعم">${icon('phone')}اتصال</a></div></section></div><div class="restaurant-menu-browser"><nav class="restaurant-menu-tabs" aria-label="أقسام المنيو">${Object.keys(
+    return `<section class="restaurant-guide${embedded ? ' restaurant-directory-menu' : ''}">${embedded ? '' : heading(s.name, s.intro)}<div class="restaurant-hours restaurant-support-hours"><div class="restaurant-hours-line">${icon('clock')}<p>${safe(catalog.source.guestCatalog.restaurantHours)}</p></div><section class="restaurant-support" aria-labelledby="restaurant-help-title"><p id="restaurant-help-title" class="restaurant-help-title">تحتاجون مساعدة في طلبكم؟</p><div class="restaurant-support-actions">${out('https://wa.me/' + phone, icon('whatsapp') + 'واتساب', 'button outline')}<a class="button outline" href="tel:+${safe(phone)}" aria-label="اتصال بالمطعم">${icon('phone')}اتصال</a></div></section></div><div class="restaurant-menu-browser"><nav class="restaurant-menu-tabs" aria-label="أقسام المنيو">${Object.keys(
       s.menu,
     )
       .map(
@@ -127,7 +127,7 @@ export function createResortViews(context) {
           : id === 'seating' && /^[1-6]$/.test(session)
             ? 'session-' + session
             : id;
-    return `<a class="button primary wide service-guide-link" data-service-portal href="https://familydaystay.com/${arrangements ? 'arrangements' : 'guest-services'}/#${safe(anchor)}">${safe(guideCopy.serviceCopy?.[id]?.orderLabel || 'اطلب عبر واتساب')} ${icon('arrow')}</a>`;
+    return `<a class="button primary wide service-guide-link" data-service-portal href="https://familydaystay.com/${arrangements ? 'arrangements' : 'guest-services'}/#${safe(anchor)}">${safe(guideCopy.serviceCopy?.[id]?.orderLabel || 'اطلبوا عبر واتساب')} ${icon('arrow')}</a>`;
   }
 
   function serviceGuidePackage(p, i, { seating = false, request = false } = {}) {
@@ -135,7 +135,7 @@ export function createResortViews(context) {
     const key = seating
       ? 'session-' + (i + 1)
       : p.id.replace('hd-coordination-', '').replace('package-resort', 'package-complete');
-    return `<details class="package" data-remember="guide-package-${i}"><summary><span>${safe(p.name)}${seating ? `<small class="service-guide-capacity">${safe(p.persons)}</small>` : ''}</span><span class="package-price">${safe(p.price)}</span>${icon('down')}</summary><div class="package-body">${packagePhotos(seating ? { name: p.name, images: [p.img] } : p, { zoom: !seating, navigation: !seating && request })}${p.description ? `<p class="note">${safe(p.description)}</p>` : ''}${seating ? `<div class="note">${paragraphs(p.desc)}</div>` : ul(p.items)}${p.note ? `<p class="note">${safe(p.note)}</p>` : ''}${request ? `<a class="button primary wide" data-service-portal data-resort-order-key="${safe(key)}" href="https://familydaystay.com/arrangements/#${safe(key)}">${seating ? 'اطلب هذه الجلسة' : 'اطلب هذه الباقة'}</a>` : ''}</div></details>`;
+    return `<details class="package" data-remember="guide-package-${i}"><summary><span>${safe(p.name)}${seating ? `<small class="service-guide-capacity">${safe(p.persons)}</small>` : ''}</span><span class="package-price">${safe(p.price)}</span>${icon('down')}</summary><div class="package-body">${packagePhotos(seating ? { name: p.name, images: [p.img] } : p, { zoom: !seating, navigation: !seating && request })}${p.description ? `<p class="note">${safe(p.description)}</p>` : ''}${seating ? `<div class="note">${paragraphs(p.desc)}</div>` : ul(p.items)}${p.note ? `<p class="note">${safe(p.note)}</p>` : ''}${request ? `<a class="button primary wide" data-service-portal data-resort-order-key="${safe(key)}" href="https://familydaystay.com/arrangements/#${safe(key)}">${seating ? 'اطلبوا هذه الجلسة' : 'اطلبوا هذه الباقة'}</a>` : ''}</div></details>`;
   }
 
   function coordinationHelp(service = 'coordination') {
@@ -219,9 +219,9 @@ export function createResortViews(context) {
     const sec = (title) => c.sections.find((section) => section.title === title);
     let body = '';
     if (s.id === 'competition') {
-      const choose = sec('اختر فيديو للمشاركة'),
+      const choose = sec('اختاروا فيديو للمشاركة'),
         terms = sec('شروط المشاركة'),
-        submit = sec('أرسل مشاركتك');
+        submit = sec('أرسلوا مشاركتكم');
       body = `<div class="promotion-reward"><p class="promotion-kicker">${safe(c.paragraphs[0])}</p><h2>يوم مجاني في منتجع يوم العائلة</h2><p>${safe(c.paragraphs[1])}</p></div>${promotionSteps(
         [
           [choose.title, choose.paragraphs[0]],
@@ -266,10 +266,10 @@ export function createResortViews(context) {
 
     const cabins = unitsFor('resort'),
       selected = cabins.filter((u) => compare.has(u.id));
-    const picker = `<p class="note">اختر من 2 إلى 3 أكواخ للمقارنة</p><div class="compare-picker">${cabins.map((u) => `<label class="compare-chip"><input type="checkbox" data-compare="${u.id}" ${compare.has(u.id) ? 'checked' : ''}><span>${safe(u.name)}</span></label>`).join('')}</div>`;
+    const picker = `<div class="compare-shortcuts"><button type="button" class="button outline compare-couples" data-compare-couples>قارنوا أكواخ الأزواج</button></div><p class="note">اختاروا من 2 إلى 3 أكواخ للمقارنة</p><div class="compare-picker">${cabins.map((u) => `<label class="compare-chip"><input type="checkbox" data-compare="${u.id}" ${compare.has(u.id) ? 'checked' : ''}><span>${safe(u.name)}</span></label>`).join('')}</div>`;
     const intro = heading('مقارنة الأكواخ');
     if (selected.length < 2)
-      return `${intro}${picker}<div class="comparison-empty" role="status">${icon('bed')}<p>${selected.length ? 'اختر كوخًا آخر لعرض المقارنة' : 'اختر الأكواخ التي تريد مقارنتها'}</p></div>`;
+      return `${intro}${picker}<div class="comparison-empty" role="status">${icon('bed')}<p>${selected.length ? 'اختاروا كوخًا آخر لعرض المقارنة' : 'اختاروا الأكواخ التي تريدون مقارنتها'}</p></div>`;
     const rows = [
       ['سعة الضيوف', (u) => guests(u.guests)],
       ['لمن يناسب', (u) => u.suitable],

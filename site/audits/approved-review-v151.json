@@ -1,0 +1,79 @@
+{
+  "entry": [
+    {
+      "width": 390,
+      "height": 844,
+      "scroll": 844,
+      "horizontal": 390,
+      "footer": 767.203125,
+      "cityLeft": 351.015625,
+      "iconsRight": 108,
+      "cards": [
+        134,
+        134,
+        134
+      ]
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "scroll": 667,
+      "horizontal": 375,
+      "footer": 658.59375,
+      "cityLeft": 336.015625,
+      "iconsRight": 108,
+      "cards": [
+        134,
+        145.78125,
+        134
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": 568,
+      "horizontal": 320,
+      "footer": 566.78125,
+      "cityLeft": 286.015625,
+      "iconsRight": 103,
+      "cards": [
+        126,
+        129.765625,
+        126
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scroll": 900,
+      "horizontal": 1440,
+      "footer": 823.0625,
+      "cityLeft": 1041.015625,
+      "iconsRight": 468,
+      "cards": [
+        147,
+        147,
+        147
+      ]
+    }
+  ],
+  "cabins": [
+    "/cabins/dome-1/",
+    "/cabins/dome-2/",
+    "/cabins/pyramid/",
+    "/cabins/classic/",
+    "/cabins/greek-1/",
+    "/cabins/greek-2/",
+    "/cabins/palm-beach/",
+    "/cabins/bohemian/",
+    "/cabins/french/",
+    "/cabins/rustic/",
+    "/cabins/royal/",
+    "/cabins/panoramic/"
+  ],
+  "errors": [],
+  "messagesSent": false,
+  "presetAndManualComparison": true,
+  "servicesStartUnselectedAndRemainInteractive": true,
+  "galleryAndZoomOriginalsPreserved": true
+}
