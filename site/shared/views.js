@@ -11,7 +11,7 @@ export function createSharedViews(context) {
         ([v, img, desc]) =>
           `<a class="destination-card" href="${prefix('/' + v + '/')}"><img src="${img}" ${responsiveImageAttrs(img, '(min-width: 1000px) 680px, calc(100vw - 40px)')} alt="${labels[v]}" loading="eager"><span class="destination-card-copy"><span class="eyebrow">${safe(catalog.venues[v].location)}</span><strong>${labels[v]}</strong><span class="destination-features">${desc}</span></span>${icon('arrow')}</a>`,
       )
-      .join('')}<footer class="destination-footer"><span class="destination-city">جدة</span><nav class="destination-social" aria-label="حسابات يوم العائلة">${catalog.venues.resort.social.map(url => out(url, icon(url.includes('instagram') ? 'instagram' : 'snapchat') + '<span class="sr-only">' + (url.includes('instagram') ? 'إنستجرام' : 'سناب شات') + '</span>', 'destination-social-link')).join('')}${out('https://wa.me/' + catalog.venues.resort.phone.replace(/\D/g, ''), icon('whatsapp') + '<span class="sr-only">واتساب</span>', 'destination-social-link')}</nav></footer></div>`;
+      .join('')}<footer class="destination-footer"><span class="destination-city">${icon('pin')}<span>جدة</span></span><nav class="destination-social" aria-label="حسابات يوم العائلة">${catalog.venues.resort.social.map(url => out(url, icon(url.includes('instagram') ? 'instagram' : 'snapchat') + '<span class="sr-only">' + (url.includes('instagram') ? 'إنستجرام' : 'سناب شات') + '</span>', 'destination-social-link')).join('')}${out('https://wa.me/' + catalog.venues.resort.phone.replace(/\D/g, ''), icon('whatsapp') + '<span class="sr-only">واتساب</span>', 'destination-social-link')}</nav></footer></div>`;
   }
 
   function venueHome(stay) {
