@@ -33,7 +33,7 @@ python scripts/check-live-cutover.py http://127.0.0.1:8112
 
 The build generates canonical pages, metadata, sitemap and preview redirects. It preserves `/guest-services/`, `/chalet/guest-services/`, `/services-guide/` and `/arrangements/` as independent ordering/preparation documents. It also redirects retired order/checkout guide aliases to the corresponding service directory. Redirects preserve query parameters and hashes.
 
-When deploying future content/code changes, bump the version in `cutover-config.json`, its asset references and the changed portal entry scripts as appropriate. Keep original share titles/descriptions and text-only image hints. Do not reintroduce the preview cache parameter into public share links.
+When deploying future content/code changes, bump the version in `cutover-config.json`, its asset references and the changed portal entry scripts as appropriate. Keep original share titles/descriptions. The owner-approved v150 trial enables people-free photo previews only for the twelve cabin detail routes, using the explicitly reviewed `image` entries in `share-metadata.json`; every other route and redirect retains text-only previews. Do not reintroduce the preview cache parameter into public share links.
 
 ## Completed legacy cleanup
 

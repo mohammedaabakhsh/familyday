@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261129-package-arrows-v149';
-import { createChaletViews } from './venues/chalet.js?v=20261129-package-arrows-v149';
-import { createStayViews } from './venues/stay.js?v=20261129-package-arrows-v149';
-import { createSharedViews } from './shared/views.js?v=20261129-package-arrows-v149';
+import { createResortViews } from './venues/resort.js?v=20261130-cabin-share-v150';
+import { createChaletViews } from './venues/chalet.js?v=20261130-cabin-share-v150';
+import { createStayViews } from './venues/stay.js?v=20261130-cabin-share-v150';
+import { createSharedViews } from './shared/views.js?v=20261130-cabin-share-v150';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261129-package-arrows-v149';
-import '../js/specification-measurements.js?v=20261129-package-arrows-v149';
-import '../js/order-visit.js?v=20261129-package-arrows-v149';
+  VERSION = '20261130-cabin-share-v150';
+import '../js/specification-measurements.js?v=20261130-cabin-share-v150';
+import '../js/order-visit.js?v=20261130-cabin-share-v150';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -636,6 +636,26 @@ function updateShareMetadata() {
       'meta[property^="og:image"],meta[name^="twitter:image"],meta[name="thumbnail"],link[rel="image_src"]',
     )
     .forEach((e) => e.remove());
+  // Owner-approved trial: photos only for cabin detail links, never other routes.
+  const image = /^\/cabins\/[^/]+\/$/.test(route.path) && route.path !== '/cabins/shared-garden/'
+    ? info.image
+    : null;
+  set('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
+  const robots = document.head.querySelector('meta[name="robots"]')?.content || 'index,follow';
+  set('name', 'robots', robots.replace(/,?max-image-preview:[^,\s]+/g, '') + ',max-image-preview:' + (image ? 'large' : 'none'));
+  if (image) {
+    const url = new URL(image.url, location.origin).href;
+    for (const [attr, key, value] of [
+      ['property', 'og:image', url],
+      ['property', 'og:image:secure_url', url],
+      ['property', 'og:image:type', 'image/jpeg'],
+      ['property', 'og:image:width', image.width],
+      ['property', 'og:image:height', image.height],
+      ['property', 'og:image:alt', image.alt],
+      ['name', 'twitter:image', url],
+      ['name', 'twitter:image:alt', image.alt],
+    ]) set(attr, key, value);
+  }
   const canonical = document.head.querySelector('link[rel="canonical"]');
   if (canonical) canonical.href = new URL(prefix(route.path), location.origin).href;
 }

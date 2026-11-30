@@ -31,8 +31,12 @@ async def main():
  for path,digest in manifest['protectedFiles'].items():assert hashlib.sha256((R/path).read_bytes()).hexdigest()==digest,path
  out['cleanupVerified']={'removedFiles':manifest['removedFileCount'],'removedBytes':manifest['removedBytes'],'protectedFiles':len(manifest['protectedFiles'])}
  originals=json.loads((R/'share-pages.json').read_text())+json.loads((R/'share-extras.json').read_text())
+ cabin_previews={p:i['image'] for p,i in json.loads((S/'share-metadata.json').read_text()).items() if i.get('image') and re.fullmatch(r'/cabins/[^/]+/',p) and p!='/cabins/shared-garden/'}
  for item in originals:
-  h=Head();h.feed((R/item['path'].lstrip('/')/'index.html').read_text());assert h.meta['og:title']==item['title'] and h.meta['og:description']==item['description'],item['path'];assert h.meta['og:url']=='https://familydaystay.com'+item['path'];assert not h.images,item['path'];assert not any(k and k.startswith(('og:image','twitter:image')) for k in h.meta),item['path']
+  h=Head();h.feed((R/item['path'].lstrip('/')/'index.html').read_text());assert h.meta['og:title']==item['title'] and h.meta['og:description']==item['description'],item['path'];assert h.meta['og:url']=='https://familydaystay.com'+item['path'];assert not h.images,item['path']
+  if item['path'] in cabin_previews:
+   assert h.meta['og:image']==h.meta['twitter:image']=='https://familydaystay.com'+cabin_previews[item['path']]['url'],item['path']
+  else:assert not any(k and k.startswith(('og:image','twitter:image')) for k in h.meta),item['path']
  structured=json.loads((S/'structured-data.json').read_text())
  for path,refs in structured['routes'].items():
   page=(R/path.lstrip('/')/'index.html').read_text()

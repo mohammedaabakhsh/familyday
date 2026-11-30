@@ -73,6 +73,7 @@ for key,path in CONFIG.get('chaletPortalShareSections',{}).items():
 (SITE/'orders/service-links.json').write_text(json.dumps({'services':order_links,'chaletServices':chalet_links},ensure_ascii=False,indent=2)+'\n')
 
 SHARES=json.loads((SITE/'share-metadata.json').read_text())
+CABIN_SHARE_PATHS={u['path'] for u in CATALOG['units'] if u['venue']=='resort' and u['path'].startswith('/cabins/') and u['path']!='/cabins/shared-garden/'}
 STRUCTURED=json.loads((SITE/'structured-data.json').read_text())
 for venue,faq in COPY['faqs'].items():
  questions=[q for g in faq['groups'] for i in g['items'] for q in i['sources']]
@@ -86,7 +87,11 @@ def metadata(page,path,info,redirect=False):
  page=re.sub(r'<link\b[^>]*rel=["\']canonical["\'][^>]*>\n?','',page,flags=re.I)
  page=re.sub(r'<title>.*?</title>','<title>'+html.escape(info['title'])+'</title>',page,flags=re.S)
  url='https://familydaystay.com'+path
- values=[('name','description',info['description']),('property','og:type','website'),('property','og:site_name','يوم العائلة'),('property','og:locale','ar_SA'),('property','og:title',info['title']),('property','og:description',info['description']),('property','og:url',url),('name','twitter:card','summary'),('name','twitter:title',info['title']),('name','twitter:description',info['description']),('name','robots',('noindex,nofollow,noarchive' if redirect else 'index,follow')+',max-image-preview:none')]
+ image=info.get('image') if not redirect and path in CABIN_SHARE_PATHS else None
+ values=[('name','description',info['description']),('property','og:type','website'),('property','og:site_name','يوم العائلة'),('property','og:locale','ar_SA'),('property','og:title',info['title']),('property','og:description',info['description']),('property','og:url',url),('name','twitter:card','summary_large_image' if image else 'summary'),('name','twitter:title',info['title']),('name','twitter:description',info['description']),('name','robots',('noindex,nofollow,noarchive' if redirect else 'index,follow')+',max-image-preview:'+('large' if image else 'none'))]
+ if image:
+  image_url='https://familydaystay.com'+image['url']
+  values.extend([('property','og:image',image_url),('property','og:image:secure_url',image_url),('property','og:image:type','image/jpeg'),('property','og:image:width',str(image['width'])),('property','og:image:height',str(image['height'])),('property','og:image:alt',image['alt']),('name','twitter:image',image_url),('name','twitter:image:alt',image['alt'])])
  tags='\n'.join('<meta '+attr+'="'+key+'" content="'+html.escape(value,quote=True)+'">' for attr,key,value in values)+'\n<link rel="canonical" href="'+url+'">\n'
  if not redirect:
   for key in STRUCTURED['routes'].get(path,[]):
