@@ -64,8 +64,10 @@ main:has(.tour-view){width:100%;max-width:1200px;padding-top:calc(var(--header) 
 .destination-social-link{display:inline-flex;align-items:center;justify-content:center;color:var(--teal)}
 .destination-social-link .icon{width:20px;height:20px}
 .venue-overview .hero-content>.eyebrow:only-child{margin-bottom:0}
-.compare-shortcuts{margin-bottom:14px}
-.compare-couples{font-size:13px;min-height:40px;padding:9px 15px}
+.compare-shortcuts{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
+.compare-shortcut-copy h2{font-size:16px;line-height:1.6}
+.compare-shortcut-copy p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.8}
+.compare-couples{flex:1 0 auto;font-size:13px;min-height:44px;padding:10px 14px}
 .destination-flow .all-destinations .destination-brand{width:155px;aspect-ratio:176/86;overflow:hidden;margin:0 auto 9px}
 .destination-flow .destination-brand img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1;object-fit:contain;transform:translateY(-21.6%)}
 .destination-flow .all-destinations .destination-promise{font-size:15px;line-height:1.8;color:#c3dce1;margin:0 0 21px}
@@ -551,3 +553,7 @@ body.resort-services #main{width:100%;max-width:none;height:100dvh;min-height:0;
  .destination-flow .all-destinations .destination-card{margin-top:3px;margin-bottom:3px}
  .destination-flow .destination-footer{padding-top:0;min-height:20px}
 }
+
+/* Keep the three venue locations close to the photo edge. */
+.complete-flow .venue-overview.resort-overview .hero-content{padding-bottom:12px}
+.complete-flow .venue-overview.resort-overview .hero-content>.eyebrow{margin-bottom:0}

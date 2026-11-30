@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261130-approved-review-v151';
-import { createChaletViews } from './venues/chalet.js?v=20261130-approved-review-v151';
-import { createStayViews } from './venues/stay.js?v=20261130-approved-review-v151';
-import { createSharedViews } from './shared/views.js?v=20261130-approved-review-v151';
+import { createResortViews } from './venues/resort.js?v=20261130-comparison-polish-v152';
+import { createChaletViews } from './venues/chalet.js?v=20261130-comparison-polish-v152';
+import { createStayViews } from './venues/stay.js?v=20261130-comparison-polish-v152';
+import { createSharedViews } from './shared/views.js?v=20261130-comparison-polish-v152';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261130-approved-review-v151';
-import '../js/specification-measurements.js?v=20261130-approved-review-v151';
-import '../js/order-visit.js?v=20261130-approved-review-v151';
+  VERSION = '20261130-comparison-polish-v152';
+import '../js/specification-measurements.js?v=20261130-comparison-polish-v152';
+import '../js/order-visit.js?v=20261130-comparison-polish-v152';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -171,8 +171,8 @@ function responsiveImageAttrs(src, sizes) {
   choices.push(`${src} ${image.width}w`);
   return `srcset="${safe(choices.join(', '))}" sizes="${safe(sizes)}"`;
 }
-const heading = (title, description = '') =>
-  `<div class="page-heading">${['chalet', 'stay'].includes(route.venue) || ['services', 'guest', 'guide'].includes(route.type) ? '' : `<span class="eyebrow">${icon('pin')}${safe(venue().location)}</span>`}<h1>${safe(title)}</h1>${description ? `<p>${safe(description)}</p>` : ''}</div>`;
+const heading = (title, description = '', { showLocation = true } = {}) =>
+  `<div class="page-heading">${!showLocation || ['chalet', 'stay'].includes(route.venue) || ['services', 'guest', 'guide'].includes(route.type) ? '' : `<span class="eyebrow">${icon('pin')}${safe(venue().location)}</span>`}<h1>${safe(title)}</h1>${description ? `<p>${safe(description)}</p>` : ''}</div>`;
 function toast(t) {
   $('#toast').textContent = t;
   $('#toast').classList.add('visible');

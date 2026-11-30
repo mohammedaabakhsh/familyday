@@ -266,8 +266,8 @@ export function createResortViews(context) {
 
     const cabins = unitsFor('resort'),
       selected = cabins.filter((u) => compare.has(u.id));
-    const picker = `<div class="compare-shortcuts"><button type="button" class="button outline compare-couples" data-compare-couples>قارنوا أكواخ الأزواج</button></div><p class="note">اختاروا من 2 إلى 3 أكواخ للمقارنة</p><div class="compare-picker">${cabins.map((u) => `<label class="compare-chip"><input type="checkbox" data-compare="${u.id}" ${compare.has(u.id) ? 'checked' : ''}><span>${safe(u.name)}</span></label>`).join('')}</div>`;
-    const intro = heading('مقارنة الأكواخ');
+    const picker = `<section class="compare-shortcuts" aria-labelledby="couples-comparison-title"><div class="compare-shortcut-copy"><h2 id="couples-comparison-title">مقارنة جاهزة لأكواخ الأزواج</h2><p>بيت الدوم 1 · بيت الدوم 2 · الكوخ الهرمي</p></div><button type="button" class="button primary compare-couples" data-compare-couples>اعرضوا مقارنة الأكواخ الثلاثة ${icon('arrow')}</button></section><p class="note">أو اختاروا بأنفسكم من 2 إلى 3 أكواخ للمقارنة</p><div class="compare-picker">${cabins.map((u) => `<label class="compare-chip"><input type="checkbox" data-compare="${u.id}" ${compare.has(u.id) ? 'checked' : ''}><span>${safe(u.name)}</span></label>`).join('')}</div>`;
+    const intro = heading('مقارنة الأكواخ', '', { showLocation: false });
     if (selected.length < 2)
       return `${intro}${picker}<div class="comparison-empty" role="status">${icon('bed')}<p>${selected.length ? 'اختاروا كوخًا آخر لعرض المقارنة' : 'اختاروا الأكواخ التي تريدون مقارنتها'}</p></div>`;
     const rows = [
