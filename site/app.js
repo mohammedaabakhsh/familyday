@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261202-chalet-copy-v154';
-import { createChaletViews } from './venues/chalet.js?v=20261202-chalet-copy-v154';
-import { createStayViews } from './venues/stay.js?v=20261202-chalet-copy-v154';
-import { createSharedViews } from './shared/views.js?v=20261202-chalet-copy-v154';
+import { createResortViews } from './venues/resort.js?v=20261202-chalet-punctuation-v155';
+import { createChaletViews } from './venues/chalet.js?v=20261202-chalet-punctuation-v155';
+import { createStayViews } from './venues/stay.js?v=20261202-chalet-punctuation-v155';
+import { createSharedViews } from './shared/views.js?v=20261202-chalet-punctuation-v155';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261202-chalet-copy-v154';
-import '../js/specification-measurements.js?v=20261202-chalet-copy-v154';
-import '../js/order-visit.js?v=20261202-chalet-copy-v154';
+  VERSION = '20261202-chalet-punctuation-v155';
+import '../js/specification-measurements.js?v=20261202-chalet-punctuation-v155';
+import '../js/order-visit.js?v=20261202-chalet-punctuation-v155';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
