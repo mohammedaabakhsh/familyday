@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261202-classic-copy-v156';
-import { createChaletViews } from './venues/chalet.js?v=20261202-classic-copy-v156';
-import { createStayViews } from './venues/stay.js?v=20261202-classic-copy-v156';
-import { createSharedViews } from './shared/views.js?v=20261202-classic-copy-v156';
+import { createResortViews } from './venues/resort.js?v=20261202-cabin-order-v157';
+import { createChaletViews } from './venues/chalet.js?v=20261202-cabin-order-v157';
+import { createStayViews } from './venues/stay.js?v=20261202-cabin-order-v157';
+import { createSharedViews } from './shared/views.js?v=20261202-cabin-order-v157';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261202-classic-copy-v156';
-import '../js/specification-measurements.js?v=20261202-classic-copy-v156';
-import '../js/order-visit.js?v=20261202-classic-copy-v156';
+  VERSION = '20261202-cabin-order-v157';
+import '../js/specification-measurements.js?v=20261202-cabin-order-v157';
+import '../js/order-visit.js?v=20261202-cabin-order-v157';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
