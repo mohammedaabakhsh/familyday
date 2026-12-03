@@ -46,6 +46,7 @@ Current regression checks:
 ```sh
 python scripts/check-live-cutover.py http://127.0.0.1:8112
 python scripts/check-live-assets.py http://127.0.0.1:8112
+python scripts/check-promotion-pages.py http://127.0.0.1:8112
 python scripts/check-guest-services.py http://127.0.0.1:8112
 python scripts/check-chalet-guest-services.py http://127.0.0.1:8112
 python scripts/check-guide-source.py http://127.0.0.1:8112

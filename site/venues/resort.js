@@ -219,9 +219,9 @@ export function createResortViews(context) {
     const sec = (title) => c.sections.find((section) => section.title === title);
     let body = '';
     if (s.id === 'competition') {
-      const choose = sec('اختاروا فيديو للمشاركة'),
+      const choose = sec('اختر فيديو للمشاركة'),
         terms = sec('شروط المشاركة'),
-        submit = sec('أرسلوا مشاركتكم');
+        submit = sec('أرسل مشاركتك');
       body = `<div class="promotion-reward"><p class="promotion-kicker">${safe(c.paragraphs[0])}</p><h2>يوم مجاني في منتجع يوم العائلة</h2><p>${safe(c.paragraphs[1])}</p></div>${promotionSteps(
         [
           [choose.title, choose.paragraphs[0]],
