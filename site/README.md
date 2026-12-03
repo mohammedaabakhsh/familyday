@@ -47,12 +47,15 @@ Current regression checks:
 python scripts/check-live-cutover.py http://127.0.0.1:8112
 python scripts/check-live-assets.py http://127.0.0.1:8112
 python scripts/check-promotion-pages.py http://127.0.0.1:8112
+python scripts/check-review-count.py http://127.0.0.1:8112
 python scripts/check-guest-services.py http://127.0.0.1:8112
 python scripts/check-chalet-guest-services.py http://127.0.0.1:8112
 python scripts/check-guide-source.py http://127.0.0.1:8112
 ```
 
 The design references and prior audits in this folder document approved decisions. Current cleanup evidence is `audits/live-cutover-v55.json` and `audits/live-assets-v55.json`.
+
+The resort's review count is checked automatically every two UTC calendar days. See [automatic review updates](../docs/automatic-review-count.md) for the verified Google source, scheduled workflow and failure behavior.
 
 ## Back navigation and the resort directory
 

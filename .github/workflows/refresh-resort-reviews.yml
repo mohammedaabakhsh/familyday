@@ -1,0 +1,64 @@
+name: Refresh resort review count
+
+on:
+  schedule:
+    # The script checks every other UTC date; this daily trigger tolerates runner delays.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Check Google now instead of waiting two days
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-resort-reviews.yml
+      - scripts/update-resort-review-count.py
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: resort-review-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source-validation and update guards
+        run: python -m unittest discover -s tests -p test_review_count_update.py -v
+      - name: Check the verified Google Maps place
+        id: update
+        env:
+          FORCE: ${{ github.event_name == 'push' || inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python scripts/update-resort-review-count.py --force
+          else
+            python scripts/update-resort-review-count.py
+          fi
+      - name: Save the verified count and check timestamp
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/guide-copy.json
+          git commit -m "Refresh verified resort review count (${{ steps.update.outputs.review_count }})"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish the refreshed data on the existing Pages site
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Bot pushes do not automatically rebuild branch-based GitHub Pages sites.
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
