@@ -132,8 +132,12 @@ with sync_playwright() as p:
  page.wait_for_function('!!window.FD_ANALYTICS')
  def views():return page.evaluate("(dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event'&&a[1]==='page_view')")
  assert len(views())==1 and views()[0][2]['page_location']==BASE+'/resort/'
+ defaults=page.evaluate("Array.from(dataLayer[0])")
+ assert defaults[0]=='set' and defaults[1]['page_location']==BASE+'/resort/'
+ assert defaults[1]['send_page_view'] is False
  page.locator('.bottom-nav a[href="/services/"]').click();page.locator('.service-categories').wait_for()
  assert len(views())==2
+ assert page.evaluate("dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='set').at(-1)[1].page_location")==BASE+'/services/'
  assert 'PRIVATE_' not in page.evaluate('JSON.stringify(dataLayer)')
  # Unknown service strings must never enter the analytics queue.
  before=page.evaluate('dataLayer.length');assert page.evaluate("FD_ANALYTICS.orderOpen('PRIVATE_NAME_bad','resort')") is False

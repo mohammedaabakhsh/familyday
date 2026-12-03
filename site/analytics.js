@@ -20,13 +20,20 @@
   function send(eventName, parameters) {
     try {
       if (!enabled || embedded) return false;
-      window.gtag('event', eventName, {
+      const safeParameters = {
         send_to: measurementId,
         page_location: pageLocation(),
         page_title: 'يوم العائلة',
         page_referrer: '',
         ...parameters,
+      };
+      // Google tag's automatic context also needs global defaults, not just event options.
+      window.gtag('set', {
+        page_location: safeParameters.page_location,
+        page_title: 'يوم العائلة',
+        page_referrer: '',
       });
+      window.gtag('event', eventName, safeParameters);
       return true;
     } catch (_) {
       // Analytics must never interrupt a request, including when blocked by the browser.
@@ -60,6 +67,14 @@
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('set', {
+    send_page_view: false,
+    page_location: pageLocation(),
+    page_title: 'يوم العائلة',
+    page_referrer: '',
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
   window.gtag('js', new Date());
   window.gtag('config', measurementId, {
     send_page_view: false,
