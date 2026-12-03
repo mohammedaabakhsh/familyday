@@ -82,7 +82,7 @@
     document.addEventListener('fd:guest-selection-closed',()=>{remember();if(dialog.open)dialog.close();clearMarker();closing='';discard();});
     form.addEventListener('submit',event=>{
       event.preventDefault();if(!order||!order.items.length||sending||!form.reportValidity()||!fields.name.value.trim()||fields.cabin&&!Object.hasOwn(api.cabins,fields.cabin.value))return;
-      sending=true;send.disabled=true;const url='https://wa.me/'+copy[order.service].phone+'?text='+encodeURIComponent(message());window.open(url,'_blank','noopener,noreferrer');requestClose('submitted');
+      sending=true;send.disabled=true;const url='https://wa.me/'+copy[order.service].phone+'?text='+encodeURIComponent(message());window.open(url,'_blank','noopener,noreferrer');window.FD_ANALYTICS?.orderOpen(order.service,venue);requestClose('submitted');
     });
     window.FD_ORDER_PRIVACY.register(()=>{
       if(!readyForPrivacy)return;

@@ -202,3 +202,11 @@ The owner has approved the desktop proposal for normal visits. `desktop.css` and
 ## Desktop service scale and navigation — v146 (withdrawn by v147)
 
 [Owner-requested refinements](../docs/desktop-service-refinement-v146.md) pair compact, uncropped service photos with their existing details, keep the featured accommodation tab gold, and reverse the left-side desktop Back arrow. The original service nodes are restored on phone widths; content, request fields/controllers and phone pixels remain unchanged.
+
+## إحصائيات فتح طلبات واتساب
+
+الربط بحساب المالك موثق في [دليل إحصائيات الطلب](../docs/order-analytics.md). أحداث `wa_` تعني محاولات فتح المسودة فقط، وليست طلبات مؤكدة.
+
+```sh
+python scripts/check-order-analytics.py
+```
