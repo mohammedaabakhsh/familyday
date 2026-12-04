@@ -83,7 +83,7 @@ export function createRestaurantInline({menu,cabins,messageBuilder}){
    for(const key of Object.keys(fields))if(forceFields===true||fields[key]!==document.activeElement)fields[key].value=customer[key];
   }
   form.addEventListener('submit',event=>{
-   event.preventDefault();if(!chosen().length||!form.reportValidity()||!customer.name.trim()||!Object.hasOwn(cabins,customer.cabin))return;
+   event.preventDefault();if(!chosen().length){window.FD_ANALYTICS?.orderIssue?.('restaurant','resort','incomplete_selection');return;}if(!form.reportValidity())return;if(!customer.name.trim()||!Object.hasOwn(cabins,customer.cabin)){window.FD_ANALYTICS?.orderIssue?.('restaurant','resort','invalid_fields');return;}
    const message=messageBuilder.build(menu,key=>{const item=selection.get(key);return item?{qty:item.qty,cheeseQty:item.cheese?item.qty:0}:null;},{name:customer.name,cabin:customer.cabin,number:cabins[customer.cabin],notes:customer.notes});
    if(message){window.FD_ANALYTICS?.orderOpen('restaurant','resort');window.open('https://wa.me/'+recipient+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');}
   });

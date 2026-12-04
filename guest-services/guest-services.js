@@ -56,6 +56,7 @@
   catch (_) {
     document.getElementById('services-loading').hidden=true;
     document.getElementById('services-error').hidden=false;
+    if(independentRequests)window.FD_ANALYTICS?.catalogIssue?.('guest',isChalet?'chalet':'resort');
     return;
   }
   document.getElementById('services-loading').hidden=true;
@@ -350,8 +351,9 @@
   function submit(event, restaurant) {
     event.preventDefault();var target=restaurant ? restaurantForm : form;
     var lines=restaurant ? menuLines() : resortLines();
-    if(!lines.length || (!restaurant && incompleteWater()) || !target.reportValidity()) return;
-    if(!state.name.trim() || (!isChalet && !Object.prototype.hasOwnProperty.call(cabins,state.cabin))) return;
+    if(!lines.length || (!restaurant && incompleteWater())){window.FD_ANALYTICS?.orderIssue?.(directService || (restaurant?'restaurant':activeService),isChalet?'chalet':'resort','incomplete_selection');return;}
+    if(!target.reportValidity())return;
+    if(!state.name.trim() || (!isChalet && !Object.prototype.hasOwnProperty.call(cabins,state.cabin))){window.FD_ANALYTICS?.orderIssue?.(directService || (restaurant?'restaurant':activeService),isChalet?'chalet':'resort','invalid_fields');return;}
     var message;
     if(directService){
       message=window.FD_GUEST_ORDER_MESSAGE.build({service:directService,items:lines,water:directService==='water'?waterSelection(state):null},{venue:isChalet?'chalet':'resort',name:state.name,cabin:state.cabin,number:cabins[state.cabin],notes:restaurant?state.restaurantNotes:state.notes});
@@ -621,9 +623,10 @@
     },
     submit:function(event){
       event.preventDefault();
-      if(!this.canSubmit()) return false;
+      if(!this.canSubmit()){window.FD_ANALYTICS?.orderIssue?.(directService,isChalet?'chalet':'resort','incomplete_selection');return false;}
       var target=directService==='restaurant' ? restaurantForm : form;
-      if(!target.reportValidity() || !state.name.trim() || (!isChalet&&!Object.prototype.hasOwnProperty.call(cabins,state.cabin))) return false;
+      if(!target.reportValidity())return false;
+      if(!state.name.trim() || (!isChalet&&!Object.prototype.hasOwnProperty.call(cabins,state.cabin))){window.FD_ANALYTICS?.orderIssue?.(directService,isChalet?'chalet':'resort','invalid_fields');return false;}
       var key=directService==='restaurant' ? 'menu' : directService==='extras' ? 'quantities' : directService;
       state[key]=draft[key];
       return submit(event,directService==='restaurant');

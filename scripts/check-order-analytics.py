@@ -110,6 +110,9 @@ with sync_playwright() as p:
      assert len(starts)==1 and starts[0][2]['service_type']==key and starts[0][2]['venue_type']==venue,('request start mismatch',venue,key,mode,starts)
     send.click();assert page.evaluate('__opened.length')==0
     assert analytics_events(page)==[],('invalid form counted',venue,key,mode)
+    if not baseline:
+     issues=page.evaluate("dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event'&&a[1]==='طلب_ببيانات_غير_مكتملة')")
+     assert len(issues)==1 and issues[0][2]['service_type']==key and issues[0][2]['venue_type']==venue,('invalid attempt must be counted once',venue,key,mode,issues)
     identity(scope,prefix);send.click();page.wait_for_function('__opened.length===1')
     url=page.evaluate('__opened[0]');case=(venue,key,mode)
     if baseline:baselines[case]=url

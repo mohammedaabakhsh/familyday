@@ -81,7 +81,7 @@
     window.addEventListener('hashchange',()=>{if(dialog.open){const key=location.hash.slice(1).replace(/-service$/,'');close('cancel');if(copy[key])document.getElementById(key+'-card').click();}else discard();});
     document.addEventListener('fd:guest-selection-closed',()=>{remember();if(dialog.open)dialog.close();clearMarker();closing='';discard();});
     form.addEventListener('submit',event=>{
-      event.preventDefault();if(!order||!order.items.length||sending||!form.reportValidity()||!fields.name.value.trim()||fields.cabin&&!Object.hasOwn(api.cabins,fields.cabin.value))return;
+      event.preventDefault();if(!order||sending)return;if(!order.items.length){window.FD_ANALYTICS?.orderIssue?.(order.service,venue,'incomplete_selection');return;}if(!form.reportValidity())return;if(!fields.name.value.trim()||fields.cabin&&!Object.hasOwn(api.cabins,fields.cabin.value)){window.FD_ANALYTICS?.orderIssue?.(order.service,venue,'invalid_fields');return;}
       sending=true;send.disabled=true;const url='https://wa.me/'+copy[order.service].phone+'?text='+encodeURIComponent(message());window.FD_ANALYTICS?.orderOpen(order.service,venue);window.open(url,'_blank','noopener,noreferrer');
       if(order.service==='restaurant'){remember();sending=false;send.disabled=false;}else requestClose('submitted');
     });

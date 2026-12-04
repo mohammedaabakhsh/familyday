@@ -2286,7 +2286,7 @@
   "protectedFiles": {
     "arrangements/index.html": "5b5e4b77a42d4a48d234e5553c1888825f0f988eb5f172057285f161e69125ef",
     "chalet/guest-services/chalet-services.js": "31569fcb134a72ff38bd133d4c41aa206c1bd7312aeb8bf55b6d4dec007ee5c6",
-    "chalet/guest-services/index.html": "ac89a31b31de2d616555587880e08ffef472d1c0afed0bb318a7fc4a7de56206",
+    "chalet/guest-services/index.html": "492793f39d7ae1f31d9983b393c414a3d40e6f82b2de773240fb4d7f2b43d8df",
     "css/back-navigation.css": "834bdb848f741ef0185f5f22b91d497ea68a55cf3bb34eaa7eac2d01864420ad",
     "css/desktop-layout.css": "229a412b9f610bc2e885c19d755a217e67081725eeb247a12a565bcd6b7de9dd",
     "css/dining-cards.css": "2e495ae12b2014ea0e14330afe839b602e38f86a81d9194004b3e6caa43e9dfb",
@@ -2294,8 +2294,8 @@
     "data/services.json": "c6bfd230532f6083b16686b6eed175e3db96bb1823d792b3549a08dea8e911de",
     "guest-services/README.md": "1ad3a3d1df387c6f92547d236015ff1c975e01b67890162dfa0d0e750b23ec7a",
     "guest-services/guest-services.css": "207545d3740a44c6e0ab8ded3731b255151478ecf82109d0344cdb5dc7e61a36",
-    "guest-services/guest-services.js": "f534f391e205807cf197e1177e8caba2d15c7cb037e835deb789dc1e8d4dece5",
-    "guest-services/index.html": "2f91da01909d927ac2967245c50c54daec2d36db8f3cb1b6abd2e72c23c93a13",
+    "guest-services/guest-services.js": "78bf9a16522d926c4feed5f88116877793af4e32d0ba33438e78e2b277a810a8",
+    "guest-services/index.html": "060aea72bf0b910146ee4b50e9ae27cd1e3cf839a75d6398f6db71a39ab0d142",
     "guest-services/service-source.js": "b2be8db4df535c9d07990e1b84add15a5003c73a07a2e5c0c7f925a8cb615181",
     "guest-services/share.js": "a207ab25177d5b69bb1e8a4cc37bc0755c9a2157b7024561d3c15b2652c4323b",
     "js/dining-cards.js": "c395708cd357ec9ed6ae881efd60f12d3f9dd3751a3ff7006699bf178f7e8906",
@@ -2303,22 +2303,22 @@
     "services-guide/README.md": "a1170ba5394064fe4cbea3ff7c5eb19e729d949093d3b29919b2fbb03c76befb",
     "services-guide/guide-gallery.js": "73d26b21e311cdaf3bf632522af683d1361f54f74ffe5bbe1220f9fb19f87aa4",
     "services-guide/guide.css": "839886ba7f4269fad31cb2da64865b8ea1bdd8971f53fc07db4bab506b268e69",
-    "services-guide/guide.js": "496214f2ef74bf40893ec1264bdafc2940858ae47423433d0b6e5eb5ff428d86",
-    "services-guide/index.html": "c3544d727157031c3623f58cc8a54d1cab42fad85d4ce222295b708b8b61363d",
+    "services-guide/guide.js": "0d9c3cdbe6916fc25b527eedba79fd8bd9e2fb78ab70cd45308810aab067e57c",
+    "services-guide/index.html": "ab895dd3aecf411e1f3f1392ac7ad274a964e0c0c6eb0335abb9826d1a5bfa54",
     "services-guide/share-entry.js": "72de1a301e0da0de127f52b55714dab77b23548b1125915272e33bf4b1fc09a8",
     "guest-services/resort-refinements.css": "9622d57c4ea5d9a30bbb9bcc3d93c6a3645375f73a0243b2cf8564a6efebf285",
     "guest-services/resort-refinements.js": "bd50f8719ccfba58fa69c48ed14314cd768f8cb38ce8e9bd0fac9d1571b90cd6",
-    "services-guide/guide-orders.js": "c282def4a81da5f761e715359183f33ab9c1356587230b550e939ba19d9c77b2",
+    "services-guide/guide-orders.js": "3757a8fbfe899d74381ba1beb6b6f422e70f5ba9234af615319c5089a06251db",
     "services-guide/guide-orders.css": "4566ed2d645963bb1345ff2ebfc7f87d6687afe586ce4ba548706aa848b14730",
-    "guest-services/independent-orders.js": "4dbab8b50ca96d3d0b03ba9981755102698a30079bfd2787bcde0877bae8794e",
+    "guest-services/independent-orders.js": "560133d8e454ce495907c4f5e8a6c9fa29ddfa2362b6195436a123b4f475c1c1",
     "site/orders/portal-surface.js": "27a137b89633936352cdad72ffae5c18b940ce279578658f6cfce525cae60b70",
     "js/guest-order-message.js": "4aca5310e14ba76bdd5fc611dd60f069b0dc42aa5b49264881218bf5ca534a68",
     "js/order-visit.js": "8b61c4cdb00062b4c255f9b9a29d3d1dde951eb6c3b3e69fdfd3a0f3584ea662",
     "css/order-invoices.css": "14e87e715af9767addbaf5a426326307c04e637585ea3a71e361f0b609ebe6c3",
     "css/portal-home.css": "47eb2f9ff7e4f5e6dbddcbfd92f3034b87def7219746b73da6960edb94e60747",
     "site/brand/logo-booking-original.png": "70377cf2ab318605ee6c2286c51c83310808e2e4c9b0bd8eec70429792872b94",
-    "stay/guest-services/index.html": "9f223ac8309c62d070e2bc7a54f265a6015ae56a8650d7595b69317f5a58c0f3",
-    "stay/guest-services/stay-services.js": "925ca773f97d3b7747f2c7475993644b66296fe14d3bd3bebb1083d2cf67b03c",
+    "stay/guest-services/index.html": "beedfd99e87ee93f77493b7cd3d3a209768cd8d07627e99be4386c6ae12d7866",
+    "stay/guest-services/stay-services.js": "865f369bd1354a15033d21000b31de6848dd6ef12f55c1b7d8c576ac6edb0d9d",
     "stay/guest-services/stay-services.css": "1c821e2acaf7ebff9403d1b369d1e80265d628d2e4488d5424a4eccb9eefa6a9"
   },
   "preservedCompatibility": [
@@ -3534,5 +3534,20 @@
       "stay/guest-services/stay-services.js"
     ],
     "reason": "Owner explicitly authorized autonomous improvements for visitor/link counts and useful dashboard details. Add public Arabic behavior events, source-labelled advertising/profile links, request-start stages, photos/tours/map interactions and contact/outbound clicks. Keep existing WhatsApp-open counts, public business facts, pricing, messaging, images and request lifecycle unchanged. No guest inputs, raw queries, confirmed-order claims or account dashboard edits."
+  },
+  "approvedInterestRequestErrorsV165": {
+    "version": "20261204-interest-request-errors-v165",
+    "updatedProtectedFiles": [
+      "chalet/guest-services/index.html",
+      "guest-services/guest-services.js",
+      "guest-services/index.html",
+      "services-guide/guide.js",
+      "services-guide/index.html",
+      "services-guide/guide-orders.js",
+      "guest-services/independent-orders.js",
+      "stay/guest-services/index.html",
+      "stay/guest-services/stay-services.js"
+    ],
+    "reason": "Owner approved last-viewed public accommodation context before contact and anonymous validation/loading diagnostics. Save only a validated public unit ID/time/source in the same tab for 30 minutes, never the selected order cabin or guest details. Preserve recipients, messages, prices, existing validation and order lifecycle. Google account Funnel setup is separate."
   }
 }

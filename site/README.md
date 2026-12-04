@@ -222,3 +222,7 @@ python scripts/check-order-analytics.py
 ## Visitor journey measurements — v164
 
 [Event definitions, privacy and checks](../docs/visitor-analytics-v164.md) extend GA4 with Arabic entrance, destination/unit/service, request-start, gallery/tour/map, comparison, contact and public outbound-link events. [Ready-to-use source links](../docs/analytics-tracked-links.md) distinguish profile traffic from paid advertising. No customer inputs or message URLs are collected, and no booking, revenue, download or unique-person claims are inferred from clicks. Existing `wa_` counts and request behavior remain. Run the 24-flow analytics, visitor journey, approved-service and cutover checks.
+
+## Public interest and request diagnostics — v165
+
+[Definitions and checks](../docs/interest-request-errors-v165.md): a validated public accommodation ID, view time and source survive same-tab navigation for 30 minutes. Contact events carry the last-view context and a separate Arabic attribution event; no reservation or occupancy is inferred. Anonymous request validation, load failure, timeout and retry events contain fixed reason codes only. Run `check-interest-request-errors.py`, the 24-flow draft-parity check and existing visitor/service/cutover regressions. Google account dashboard settings remain untouched.

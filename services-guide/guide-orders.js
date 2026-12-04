@@ -152,7 +152,7 @@
     if(history.state?.arrangementRequest)history.back();else closeRequestUI();
   }
   function openRequest(entry,trigger){
-    requestSubmitted=false;requestEntry=entry;requestTrigger=trigger;requestScroll=scrollY;requestURL=location.href;
+    requestSubmitted=false;requestEntry=entry;form.dataset.analyticsService=entry.group;requestTrigger=trigger;requestScroll=scrollY;requestURL=location.href;
     const saved=requestDrafts.get(entry.key);
     Object.assign(state,saved?JSON.parse(JSON.stringify(saved)):{quantities:{},name:'',cabin:'',notes:'',cinemaTime:'',removed:{}});
     if(!state.quantities[entry.key]&&!state.removed?.[entry.key])state.quantities[entry.key]=1;
@@ -227,7 +227,11 @@
   });
   for(const [key,field] of Object.entries(fields))field.addEventListener(key==='cabin'?'change':'input',()=>{state[key]=field.value;if(key==='cabin')render();});
   function submitOrder(event){
-    event.preventDefault();const chosen=lines();if(!ready||!chosen.length||(cinemaChosen()&&!validCinemaTime())||(cinemaChosen()&&chosen.some(entry=>entry.group!=='cinema'))||!form.reportValidity()||!state.name.trim()||!Object.hasOwn(cabins,state.cabin)||state.quantities['seating-extra']&&!seatsChosen())return;
+    event.preventDefault();const chosen=lines();const trackedService=directService || requestEntry?.group || document.querySelector('.guide-section.is-active')?.id;
+    if(!ready||!chosen.length||(cinemaChosen()&&!validCinemaTime())||(cinemaChosen()&&chosen.some(entry=>entry.group!=='cinema'))){window.FD_ANALYTICS?.orderIssue?.(trackedService,'resort','incomplete_selection');return;}
+    if(!form.reportValidity())return;
+    if(!state.name.trim()||!Object.hasOwn(cabins,state.cabin)){window.FD_ANALYTICS?.orderIssue?.(trackedService,'resort','invalid_fields');return;}
+    if(state.quantities['seating-extra']&&!seatsChosen()){window.FD_ANALYTICS?.orderIssue?.(trackedService,'resort','incomplete_selection');return;}
     const requestedGroups=[...new Set(chosen.filter(entry=>entry.group!=='extra').map(entry=>entry.group))];
     const group=requestedGroups[0],entry=chosen.find(item=>item.group===group);
     const requestLabel={coordination:'تنسيق',dining:'طاولة طعام',seating:'جلسة خارجية',cinema:'جلسة سينما'}[group];

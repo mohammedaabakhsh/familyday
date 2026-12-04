@@ -226,6 +226,7 @@
     } catch(error) {
       content.innerHTML = '<div class="load-error"><h2>تعذّر تحميل التجهيزات</h2><p>حاول مرة ثانية لعرض التفاصيل هنا.</p><button type="button" id="retry-guide">إعادة المحاولة</button></div>';
       content.setAttribute('aria-busy','false');
+      if(parent===window)window.FD_ANALYTICS?.catalogIssue?.('arrangements','resort');
       document.getElementById('retry-guide').addEventListener('click',load);
       console.error(error);
     } finally {loading=false;}

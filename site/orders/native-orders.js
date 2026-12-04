@@ -25,14 +25,14 @@ export function createResortOrders({version,services,share,stayService}){
   if(!history.state?.fdResortOrder)return;
   const state={...history.state};delete state.fdResortOrder;history.replaceState(state,'',location.href);
  }
- function failed(){if(!active||!item)return;clearTimeout(item.timer);loading.hidden=true;error.hidden=false;item.iframe.hidden=true;}
+ function failed(reason='load_error'){if(!active||!item)return;if(!item.failureRecorded){item.failureRecorded=true;window.FD_ANALYTICS?.orderIssue?.(active.service,active.kind==='chalet'?'chalet':active.kind==='stay'?'stay':'resort',reason);}clearTimeout(item.timer);loading.hidden=true;error.hidden=false;item.iframe.hidden=true;}
  function show(descriptor){
   if(item)dispose();active=descriptor;title.textContent=descriptor.title;
   const cached=requests.get(keyFor(descriptor));
   loading.hidden=false;error.hidden=true;
   error.querySelector('.native-order-external').dataset.url=fallback(descriptor.kind)+'#'+descriptor.anchor;
   const iframe=document.createElement('iframe');iframe.className='native-order-frame';iframe.title='طلب '+descriptor.title;iframe.allow='clipboard-write; web-share';iframe.hidden=true;
-  item={iframe,key:keyFor(descriptor),draft:cached?.draft,ready:false,timer:setTimeout(failed,25000)};body.append(iframe);
+  item={iframe,key:keyFor(descriptor),draft:cached?.draft,ready:false,timer:setTimeout(()=>failed('load_timeout'),25000)};body.append(iframe);
   iframe.src=fallback(descriptor.kind)+'?embed=resort-order&direct='+encodeURIComponent(descriptor.service)+'&v='+encodeURIComponent(version);
  }
  function open(descriptor,source){
@@ -53,7 +53,7 @@ export function createResortOrders({version,services,share,stayService}){
  dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose();});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)requestClose();}});
  error.querySelector('.native-order-external').addEventListener('click',()=>location.assign(error.querySelector('.native-order-external').dataset.url));
- error.querySelector('.native-order-retry').addEventListener('click',()=>show(active));
+ error.querySelector('.native-order-retry').addEventListener('click',()=>{if(active)window.FD_ANALYTICS?.orderIssue?.(active.service,active.kind==='chalet'?'chalet':active.kind==='stay'?'stay':'resort','retry');show(active);});
  document.addEventListener('click',event=>{
   if(context?.venue==='resort'&&!event.defaultPrevented){
    const choice=event.target.closest('[data-dining-size]');

@@ -15,7 +15,7 @@
   const response=await fetch('/data/services.json?v=20261204-approved-services-v162');if(!response.ok)throw Error('catalogue');
   const source=(await response.json()).stay;service=source.slide;phone=source.phone;
   if(!(service.price>0)||!/^966\d{9}$/.test(phone)||!service.name||!service.image)throw Error('Invalid stay service');
- }catch(error){$('#services-loading').hidden=true;$('#services-error').hidden=false;post('error');return;}
+ }catch(error){$('#services-loading').hidden=true;$('#services-error').hidden=false;if(!embedded)window.FD_ANALYTICS?.catalogIssue?.('stay','stay');post('error');return;}
  $('#services-loading').hidden=true;
  $('#slide-title').textContent=$('#stay-detail-title').textContent=service.name;
  $('#slide-intro').textContent=service.cardIntro;
@@ -74,7 +74,7 @@
   if(notes.value.trim())lines.push('','ملاحظات: '+notes.value.trim());return lines.join('\n');
  }
  $('#stay-order').addEventListener('submit',event=>{
-  event.preventDefault();if(!selected||!name.value.trim()){name.setCustomValidity(name.value.trim()?'':'يرجى إدخال الاسم');name.reportValidity();return;}
+  event.preventDefault();if(!selected||!name.value.trim()){if(!selected)window.FD_ANALYTICS?.orderIssue?.('slide','stay','incomplete_selection');name.setCustomValidity(name.value.trim()?'':'يرجى إدخال الاسم');name.reportValidity();return;}
   window.FD_ANALYTICS?.orderOpen('slide','stay');
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');
   selected=false;name.value='';notes.value='';renderInvoice();
