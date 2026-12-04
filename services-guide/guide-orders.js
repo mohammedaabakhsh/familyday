@@ -231,7 +231,7 @@
     const requestedGroups=[...new Set(chosen.filter(entry=>entry.group!=='extra').map(entry=>entry.group))];
     const group=requestedGroups[0],entry=chosen.find(item=>item.group===group);
     const requestLabel={coordination:'تنسيق',dining:'طاولة طعام',seating:'جلسة خارجية',cinema:'جلسة سينما'}[group];
-    const parts=['السلام عليكم، أرغب بطلب '+requestLabel+'.','','الاسم: '+state.name.trim(),'اسم الكوخ: '+state.cabin,'رقم الكوخ: '+cabins[state.cabin],''];
+    const parts=['السلام عليكم، أرغب في طلب '+requestLabel+'.','','الاسم: '+state.name.trim(),'اسم الكوخ: '+state.cabin,'رقم الكوخ: '+cabins[state.cabin],''];
     if(group==='coordination')parts.push('الباقة: '+entry.name,'الكمية: '+entry.qty);
     if(group==='dining')parts.push('عدد الأشخاص: '+entry.size,'نوع التجهيز: '+(entry.option==='plain'?'تجهيز أساسي':'تجهيز مع تنسيق'));
     if(group==='cinema')parts.push('موعد الجلسة: '+cinemaTimeRange(state.cinemaTime),'مدة الجلسة: '+cinemaConfig.duration);

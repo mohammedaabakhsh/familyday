@@ -27,12 +27,12 @@
     function itemName(item){return item.name+(item.details.some(text=>/^إضافة جبنة/.test(text))?' — مع جبنة':'');}
     function clearMarker(){if(history.state?.guestServiceRequest){const state={...history.state};delete state.guestServiceRequest;history.replaceState(state,'',location.href);}}
     function discard(){order=null;token='';list.replaceChildren();form.reset();sending=false;send.disabled=false;}
-    function close(action){
+    function close(action,{preserveRestaurant=false}={}){
       dialog.close();clearMarker();closing='';sending=false;send.disabled=false;
-      if(action==='exit')customers.clear();else if(action==='submitted')customers.delete(order?.service);else remember();
+      if(action==='exit'){for(const key of customers.keys())if(!preserveRestaurant||key!=='restaurant')customers.delete(key);}else if(action==='submitted')customers.delete(order?.service);else remember();
       if(action==='edit'){api.resume();return;}
       discard();api.finish({discard:action==='submitted'||action==='exit'});
-      if(action==='exit')api.reset();
+      if(action==='exit')api.reset({preserveRestaurant});
     }
     function requestClose(action){
       if(closing)return;closing=action;
@@ -82,11 +82,15 @@
     document.addEventListener('fd:guest-selection-closed',()=>{remember();if(dialog.open)dialog.close();clearMarker();closing='';discard();});
     form.addEventListener('submit',event=>{
       event.preventDefault();if(!order||!order.items.length||sending||!form.reportValidity()||!fields.name.value.trim()||fields.cabin&&!Object.hasOwn(api.cabins,fields.cabin.value))return;
-      sending=true;send.disabled=true;const url='https://wa.me/'+copy[order.service].phone+'?text='+encodeURIComponent(message());window.open(url,'_blank','noopener,noreferrer');window.FD_ANALYTICS?.orderOpen(order.service,venue);requestClose('submitted');
+      sending=true;send.disabled=true;const url='https://wa.me/'+copy[order.service].phone+'?text='+encodeURIComponent(message());window.open(url,'_blank','noopener,noreferrer');window.FD_ANALYTICS?.orderOpen(order.service,venue);
+      if(order.service==='restaurant'){remember();sending=false;send.disabled=false;}else requestClose('submitted');
     });
-    window.FD_ORDER_PRIVACY.register(()=>{
+    window.FD_ORDER_PRIVACY.register(({preserveRestaurant=false}={})=>{
       if(!readyForPrivacy)return;
-      customers.clear();if(dialog.open)close('exit');else {discard();api.finish({discard:true});api.reset();}
+      if(preserveRestaurant&&order?.service==='restaurant')remember();
+      for(const key of customers.keys())if(!preserveRestaurant||key!=='restaurant')customers.delete(key);
+      if(preserveRestaurant&&dialog.open&&order?.service==='restaurant')return;
+      if(dialog.open)close('exit',{preserveRestaurant});else {discard();api.finish({discard:!preserveRestaurant||selection.dataset.tone!=='restaurant'});api.reset({preserveRestaurant});}
     });readyForPrivacy=true;
     window.FD_ORDER_VISIT?.register(isChalet?'portal:chalet-customers':'portal:guest-customers',()=>{remember();return [...customers];},saved=>{customers.clear();for(const [key,value] of saved||[])customers.set(key,value);});
     api.activate(copy);

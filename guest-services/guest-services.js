@@ -79,8 +79,12 @@
     return node;
   }
   function quantity(value) { return Number.isInteger(value) && value>=0 && value<=99 ? value : 0; }
-  function resetOrderDetails(){
+  function resetOrderDetails({preserveRestaurant=false}={}){
+    // Only restaurant selections survive an app switch; real exits still clear everything.
+    if(preserveRestaurant)commitDraft();
+    var menu=preserveRestaurant?state.menu:{},removed=preserveRestaurant?Object.fromEntries(Object.entries(state.removed||{}).filter(function(entry){return entry[1].service==='restaurant';})):{};
     state={name:'',cabin:'',notes:'',restaurantNotes:'',quantities:{},hospitality:{},water:null,games:'',menu:{},removed:{}};
+    state.menu=menu;state.removed=removed;
     draft=activeService?JSON.parse(JSON.stringify(state)):null;
     if(activeService==='water')draft.water=waterSelection(draft);
     document.querySelectorAll('[data-field]').forEach(function(field){field.value='';});
@@ -357,7 +361,7 @@
       },{name:state.name,cabin:state.cabin,number:cabins[state.cabin],notes:state.restaurantNotes});
       if(!message) return;
     } else {
-      var parts=['السلام عليكم، أرغب بطلب الخدمات التالية:', '', 'الاسم: '+state.name.trim()];
+      var parts=['السلام عليكم، أرغب في طلب الخدمات التالية:', '', 'الاسم: '+state.name.trim()];
       if(isChalet) parts.push('المكان: شاليه يوم العائلة');
       else parts.push('اسم الكوخ: '+state.cabin,'رقم الكوخ: '+cabins[state.cabin]);
       parts.push('','الطلبات:');

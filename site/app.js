@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261203-order-analytics-v161';
-import { createChaletViews } from './venues/chalet.js?v=20261203-order-analytics-v161';
-import { createStayViews } from './venues/stay.js?v=20261203-order-analytics-v161';
-import { createSharedViews } from './shared/views.js?v=20261203-order-analytics-v161';
+import { createResortViews } from './venues/resort.js?v=20261204-approved-services-v162';
+import { createChaletViews } from './venues/chalet.js?v=20261204-approved-services-v162';
+import { createStayViews } from './venues/stay.js?v=20261204-approved-services-v162';
+import { createSharedViews } from './shared/views.js?v=20261204-approved-services-v162';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261203-order-analytics-v161';
-import '../js/specification-measurements.js?v=20261203-order-analytics-v161';
-import '../js/order-visit.js?v=20261203-order-analytics-v161';
+  VERSION = '20261204-approved-services-v162';
+import '../js/specification-measurements.js?v=20261204-approved-services-v162';
+import '../js/order-visit.js?v=20261204-approved-services-v162';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -80,9 +80,9 @@ function discardStoredOrders() {
       for (const key of ORDER_STORAGE_KEYS) window[name].removeItem(key);
     } catch (_) {}
 }
-function resetOrderDetails() {
+function resetOrderDetails({preserveRestaurant = false} = {}) {
   discardStoredOrders();
-  restaurantInline?.reset();
+  if (!preserveRestaurant) restaurantInline?.reset();
   resortOrders?.reset();
 }
 discardStoredOrders();
@@ -91,13 +91,13 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) ordersBackgrounded = true;
   else if (ordersBackgrounded) {
     ordersBackgrounded = false;
-    resetOrderDetails();
+    resetOrderDetails({preserveRestaurant: true});
   }
 });
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted) requestAnimationFrame(resetOrderDetails);
+  if (event.persisted) requestAnimationFrame(() => resetOrderDetails());
 });
-window.addEventListener('pagehide', resetOrderDetails);
+window.addEventListener('pagehide', () => resetOrderDetails());
 
 let catalog,
   shareMetadata = {},
@@ -303,7 +303,7 @@ function labelForURL(value) {
   if (path === '/services/') return 'خدمات المنتجع';
   if (path === '/chalet/services/') return 'خدمات الشاليه';
   if (path === '/stay/services/') return 'خدمات الاستراحة';
-  if (path.includes('guest-services')) return 'خدمات إقامتكم';
+  if (path.includes('guest-services')) return 'خدمات إقامتك';
   const uinfo = catalog.units.find((u) => u.path === path);
   if (uinfo) return uinfo.name;
   const sinfo = catalog.services.find(

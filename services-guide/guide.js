@@ -76,7 +76,7 @@
     const coordination=serviceLinks.coordination,help=coordination?.help;
     const advance=coordination?.advanceNote?'<p class="coordination-order-note">'+escape(coordination.advanceNote)+'</p>':'';
     const contactMarkup=(id,help,description)=>help?'<section class="coordination-help" aria-labelledby="'+escape(id)+'-help-title"><h3 id="'+escape(id)+'-help-title">'+escape(help.title)+'</h3><p class="coordination-help-description">'+escape(description)+'</p><nav class="coordination-help-actions" aria-label="التواصل مع منسّق المناسبات"><a href="https://wa.me/'+escape(help.phone)+'" target="_blank" rel="noopener noreferrer" aria-label="واتساب منسّق المناسبات">واتساب</a><a href="tel:+'+escape(help.phone)+'" aria-label="اتصال بمنسّق المناسبات">اتصال</a></nav></section>':'';
-    const contact=contactMarkup('coordination',help,'تواصل معنا لاختيار التنسيق المناسب لكم');
+    const contact=contactMarkup('coordination',help,'تواصل معنا لاختيار التنسيق المناسب لك');
     let html = section('coordination',data.coordination.name,coordination?.intro||data.coordination.intro,advance+packages(data.coordination.packages)+contact,true);
     const diningSource = template.content;
     const diningImage = sourceImage(diningSource,'.fd-dining-image img');
@@ -89,8 +89,8 @@
     const diningSection = section('dining',data.dining.name,serviceLinks.dining.intro||data.dining.intro,diningBody,true);
     const seating=serviceLinks.seating;
     const seatingAdvance=seating?.advanceNote?'<p class="coordination-order-note">'+escape(seating.advanceNote)+'</p>':'';
-    const seatingContact=contactMarkup('seating',seating?.help,'تواصل معنا لاختيار الجلسة المناسبة لكم');
-    html += section('seating',data.seating.name,seating?.intro||'جلسات نجهّزها لكم في المساحة الخارجية الخاصة بالكوخ', seatingAdvance+'<div class="photo-grid package-grid">' + data.seating.sessions.map((s,i) => serviceCard({id:'session-'+(i+1),title:s.name,price:s.price,photos:[s.img],imageAlt:s.name,className:'photo-card',capacity:s.persons,label:'تفاصيل الجلسة',body:'<p class="session-description">' + escape(s.desc) + '</p>'})).join('') + '</div>' + seatingContact,true);
+    const seatingContact=contactMarkup('seating',seating?.help,'تواصل معنا لاختيار الجلسة المناسبة لك');
+    html += section('seating',data.seating.name,seating?.intro||'جلسات نجهّزها لك في المساحة الخارجية الخاصة بالكوخ', seatingAdvance+'<div class="photo-grid package-grid">' + data.seating.sessions.map((s,i) => serviceCard({id:'session-'+(i+1),title:s.name,price:s.price,photos:[s.img],imageAlt:s.name,className:'photo-card',capacity:s.persons,label:'تفاصيل الجلسة',body:'<p class="session-description">' + escape(s.desc) + '</p>'})).join('') + '</div>' + seatingContact,true);
     html += diningSection;
     const cinema=catalog.guest.cinema, cinemaMedia=serviceLinks.cinema;
     const cinemaPhoto=cinemaMedia?.image?'<div class="dining-shared-photo cinema-shared-photo">'+FD_GUIDE_GALLERY.markup([cinemaMedia.image],cinema.title,cinema.title)+'</div>':'';
@@ -219,12 +219,12 @@
     loading = true;
     content.setAttribute('aria-busy','true');
     try {
-      const response = await fetch('/data/services.json?v=20261128-approved-pdf-v134',{cache:'no-cache'});
+      const response = await fetch('/data/services.json?v=20261204-approved-services-v162',{cache:'no-cache'});
       if (!response.ok) throw new Error('Service source unavailable');
-      const links=await fetch('/site/orders/service-links.json?v=20261128-approved-pdf-v134').then(r=>r.ok?r.json():{}).catch(()=>({}));
+      const links=await fetch('/site/orders/service-links.json?v=20261204-approved-services-v162').then(r=>r.ok?r.json():{}).catch(()=>({}));
       render(await response.json(),links.services||{});
     } catch(error) {
-      content.innerHTML = '<div class="load-error"><h2>تعذّر تحميل التجهيزات</h2><p>حاولوا مرة ثانية لعرض التفاصيل هنا.</p><button type="button" id="retry-guide">إعادة المحاولة</button></div>';
+      content.innerHTML = '<div class="load-error"><h2>تعذّر تحميل التجهيزات</h2><p>حاول مرة ثانية لعرض التفاصيل هنا.</p><button type="button" id="retry-guide">إعادة المحاولة</button></div>';
       content.setAttribute('aria-busy','false');
       document.getElementById('retry-guide').addEventListener('click',load);
       console.error(error);

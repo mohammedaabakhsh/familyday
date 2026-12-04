@@ -210,3 +210,7 @@ The owner has approved the desktop proposal for normal visits. `desktop.css` and
 ```sh
 python scripts/check-order-analytics.py
 ```
+
+## Approved service review — v162
+
+[Scope and verification](../docs/approved-service-review-v162.md): restaurant drafts survive WhatsApp return during the active visit, service portals use singular instructions, fresh service visits open the restaurant tab, the 7 SAR ice item is named `كيس ثلج`, request greetings use `أرغب في…`, and FAQ phone numbers open a call. Run `scripts/check-approved-service-batch.py` and the existing 24-flow analytics regression. Reload/exit privacy and other service clearing remain intact.

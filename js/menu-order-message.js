@@ -23,7 +23,7 @@ window.FD_MENU_ORDER_MESSAGE = (function () {
       if(items.length) sections.push(category+':\n'+items.join('\n'));
     });
     if(!sections.length) return '';
-    var lines=['السلام عليكم، أرغب بطلب من المطعم.','','الاسم: '+customer.name.trim(),
+    var lines=['السلام عليكم، أرغب في الطلب من المطعم.','','الاسم: '+customer.name.trim(),
       'الكوخ: '+customer.cabin,'رقم الكوخ: '+customer.number,'','الطلب:','',
       sections.join('\n\n'),'','إجمالي الطلب: '+total+' ريال'];
     if(customer.notes.trim()) lines.push('','ملاحظات: '+customer.notes.trim());

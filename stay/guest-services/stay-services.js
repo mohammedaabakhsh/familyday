@@ -12,7 +12,7 @@
  const initialSection=location.pathname===section||location.hash==='#slide';
  $('#reload-services').onclick=()=>location.reload();
  try{
-  const response=await fetch('/data/services.json?v=20261128-approved-pdf-v134');if(!response.ok)throw Error('catalogue');
+  const response=await fetch('/data/services.json?v=20261204-approved-services-v162');if(!response.ok)throw Error('catalogue');
   const source=(await response.json()).stay;service=source.slide;phone=source.phone;
   if(!(service.price>0)||!/^966\d{9}$/.test(phone)||!service.name||!service.image)throw Error('Invalid stay service');
  }catch(error){$('#services-loading').hidden=true;$('#services-error').hidden=false;post('error');return;}

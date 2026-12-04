@@ -69,7 +69,7 @@ export function createResortViews(context) {
         .querySelectorAll('.svcs-content>section')
         .forEach((panel, i) => (panel.hidden = String(i) !== group));
     };
-    select(navViews[activeEntryId]?.serviceGroup ?? root.dataset.serviceGroup ?? '');
+    select(navViews[activeEntryId]?.serviceGroup ?? (root.dataset.serviceGroup || '0'));
     root.querySelectorAll('button[data-service-group]').forEach(
       (button) =>
         (button.onclick = () => {
@@ -83,7 +83,7 @@ export function createResortViews(context) {
   function restaurantGuide(s, { embedded = false } = {}) {
     const { catalog, heading, icon, money, out, safe } = context;
     const phone = window.FD_GUEST_ORDER_MESSAGE?.copy.restaurant.phone || '966537006531';
-    return `<section class="restaurant-guide${embedded ? ' restaurant-directory-menu' : ''}">${embedded ? '' : heading(s.name, s.intro)}<div class="restaurant-hours restaurant-support-hours"><div class="restaurant-hours-line">${icon('clock')}<p>${safe(catalog.source.guestCatalog.restaurantHours)}</p></div><section class="restaurant-support" aria-labelledby="restaurant-help-title"><p id="restaurant-help-title" class="restaurant-help-title">تحتاجون مساعدة في طلبكم؟</p><div class="restaurant-support-actions">${out('https://wa.me/' + phone, icon('whatsapp') + 'واتساب', 'button outline')}<a class="button outline" href="tel:+${safe(phone)}" aria-label="اتصال بالمطعم">${icon('phone')}اتصال</a></div></section></div><div class="restaurant-menu-browser"><nav class="restaurant-menu-tabs" aria-label="أقسام المنيو">${Object.keys(
+    return `<section class="restaurant-guide${embedded ? ' restaurant-directory-menu' : ''}">${embedded ? '' : heading(s.name, s.intro)}<div class="restaurant-hours restaurant-support-hours"><div class="restaurant-hours-line">${icon('clock')}<p>${safe(catalog.source.guestCatalog.restaurantHours)}</p></div><section class="restaurant-support" aria-labelledby="restaurant-help-title"><p id="restaurant-help-title" class="restaurant-help-title">تحتاج مساعدة في طلبك؟</p><div class="restaurant-support-actions">${out('https://wa.me/' + phone, icon('whatsapp') + 'واتساب', 'button outline')}<a class="button outline" href="tel:+${safe(phone)}" aria-label="اتصال بالمطعم">${icon('phone')}اتصال</a></div></section></div><div class="restaurant-menu-browser"><nav class="restaurant-menu-tabs" aria-label="أقسام المنيو">${Object.keys(
       s.menu,
     )
       .map(
@@ -127,7 +127,7 @@ export function createResortViews(context) {
           : id === 'seating' && /^[1-6]$/.test(session)
             ? 'session-' + session
             : id;
-    return `<a class="button primary wide service-guide-link" data-service-portal href="https://familydaystay.com/${arrangements ? 'arrangements' : 'guest-services'}/#${safe(anchor)}">${safe(guideCopy.serviceCopy?.[id]?.orderLabel || 'اطلبوا عبر واتساب')} ${icon('arrow')}</a>`;
+    return `<a class="button primary wide service-guide-link" data-service-portal href="https://familydaystay.com/${arrangements ? 'arrangements' : 'guest-services'}/#${safe(anchor)}">${safe(guideCopy.serviceCopy?.[id]?.orderLabel || 'اطلب عبر واتساب')} ${icon('arrow')}</a>`;
   }
 
   function serviceGuidePackage(p, i, { seating = false, request = false } = {}) {
@@ -135,7 +135,7 @@ export function createResortViews(context) {
     const key = seating
       ? 'session-' + (i + 1)
       : p.id.replace('hd-coordination-', '').replace('package-resort', 'package-complete');
-    return `<details class="package" data-remember="guide-package-${i}"><summary><span>${safe(p.name)}${seating ? `<small class="service-guide-capacity">${safe(p.persons)}</small>` : ''}</span><span class="package-price">${safe(p.price)}</span>${icon('down')}</summary><div class="package-body">${packagePhotos(seating ? { name: p.name, images: [p.img] } : p, { zoom: !seating, navigation: !seating && request })}${p.description ? `<p class="note">${safe(p.description)}</p>` : ''}${seating ? `<div class="note">${paragraphs(p.desc)}</div>` : ul(p.items)}${p.note ? `<p class="note">${safe(p.note)}</p>` : ''}${request ? `<a class="button primary wide" data-service-portal data-resort-order-key="${safe(key)}" href="https://familydaystay.com/arrangements/#${safe(key)}">${seating ? 'اطلبوا هذه الجلسة' : 'اطلبوا هذه الباقة'}</a>` : ''}</div></details>`;
+    return `<details class="package" data-remember="guide-package-${i}"><summary><span>${safe(p.name)}${seating ? `<small class="service-guide-capacity">${safe(p.persons)}</small>` : ''}</span><span class="package-price">${safe(p.price)}</span>${icon('down')}</summary><div class="package-body">${packagePhotos(seating ? { name: p.name, images: [p.img] } : p, { zoom: !seating, navigation: !seating && request })}${p.description ? `<p class="note">${safe(p.description)}</p>` : ''}${seating ? `<div class="note">${paragraphs(p.desc)}</div>` : ul(p.items)}${p.note ? `<p class="note">${safe(p.note)}</p>` : ''}${request ? `<a class="button primary wide" data-service-portal data-resort-order-key="${safe(key)}" href="https://familydaystay.com/arrangements/#${safe(key)}">${seating ? 'اطلب هذه الجلسة' : 'اطلب هذه الباقة'}</a>` : ''}</div></details>`;
   }
 
   function coordinationHelp(service = 'coordination') {

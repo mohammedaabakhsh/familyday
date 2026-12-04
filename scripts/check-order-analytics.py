@@ -1,7 +1,7 @@
 """Exercise real request forms; intercept WhatsApp and Google, and optionally compare old drafts."""
 import argparse,json,mimetypes,subprocess
 from pathlib import Path
-from urllib.parse import urlparse,unquote
+from urllib.parse import urlparse,unquote,quote,parse_qs
 from playwright.sync_api import sync_playwright,expect
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -122,7 +122,11 @@ with sync_playwright() as p:
      assert all(x not in all_data for x in [NAME,NOTE,'wa.me','text=','PRIVATE_QUERY'])
      assert '?' not in payload['page_location'] and '#' not in payload['page_location']
      assert page.locator('#familyday-google-tag').count()==1
-     if old:assert url==baselines[case],('draft or recipient changed',case)
+     message=parse_qs(urlparse(url).query)['text'][0]
+     assert message.split('\n')[0].startswith('السلام عليكم، أرغب في '+('الطلب من المطعم' if key=='restaurant' else 'طلب'))
+     if old:
+      expected=baselines[case].replace(quote('أرغب بطلب',safe=''),quote('أرغب في طلب',safe=''))
+      assert url==expected,('draft or recipient changed beyond approved greeting',case)
      results.append({'venue':venue,'service':key,'mode':mode,'oneEvent':True,'invalidFormsNotCounted':True,'noCustomerData':True,'draftMatchesBefore':bool(old)})
     assert not errors,(case,errors)
     context.close();print('BASELINE' if baseline else 'PASS',venue,key,mode,flush=True)

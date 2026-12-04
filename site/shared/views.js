@@ -182,6 +182,8 @@ export function createSharedViews(context) {
     const { guideCopy, heading, icon, link, route, safe, specificationText, venue } = context;
     const groups = guideCopy.faqs[route.venue].groups,
       source = new Map(venue().faqs.map((q) => [q.question, q]));
+    const phone = venue().phone.replace(/^\+966/, '0');
+    const answerText = (answer) => specificationText(answer).replaceAll(phone, `<a href="tel:${safe(venue().phone)}"><bdi>${safe(phone)}</bdi></a>`);
     return `<section class="faq-guide" data-faq-group="${safe(groups[0].id)}">${heading('الأسئلة الشائعة')}<div class="faq-tools"><nav class="faq-categories" aria-label="أقسام الأسئلة الشائعة">${groups.map((g, i) => `<button type="button" data-faq-group="${safe(g.id)}" aria-controls="faq-group-${safe(g.id)}" aria-pressed="${i === 0}">${safe(g.label)}</button>`).join('')}</nav><label class="search-field">${icon('search')}<input type="search" id="faq-search" placeholder="ابحث في كل الأسئلة" aria-label="ابحث في كل الأسئلة" autocomplete="off"></label><div class="faq-search-feedback" hidden><p id="faq-results" role="status" aria-live="polite"></p><button type="button" id="faq-clear" class="text-link">مسح البحث</button></div></div><div class="faq-groups">${groups
       .map(
         (g, i) =>
@@ -193,7 +195,7 @@ export function createSharedViews(context) {
                 ),
                 question = item.question || originals[0].question,
                 index = [question, ...item.sources, ...originals.map((q) => q.answer), ...answers].join(' ');
-              return `<details class="faq" id="faq-${safe(item.id)}" data-question="${safe(index)}"><summary>${safe(question)}${icon('down')}</summary><div class="faq-answer">${answers.map((a) => `<p>${specificationText(a)}</p>`).join('')}${item.links ? `<div class="faq-answer-links">${item.links.map((a) => link(a.path, safe(a.text), 'text-link')).join('')}</div>` : ''}</div></details>`;
+              return `<details class="faq" id="faq-${safe(item.id)}" data-question="${safe(index)}"><summary>${safe(question)}${icon('down')}</summary><div class="faq-answer">${answers.map((a) => `<p>${answerText(a)}</p>`).join('')}${item.links ? `<div class="faq-answer-links">${item.links.map((a) => link(a.path, safe(a.text), 'text-link')).join('')}</div>` : ''}</div></details>`;
             })
             .join('')}</div></section>`,
       )
