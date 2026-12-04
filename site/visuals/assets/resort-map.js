@@ -588,7 +588,7 @@
         // The card can appear beneath the finger before the browser emits click.
         pendingMapClick = true;
         var location = marker ? locations[Number(marker.dataset.mapIndex)] : locationAt(localPoint(event));
-        if (location) selectLocation(location);
+        if (location) {selectLocation(location);document.dispatchEvent(new CustomEvent('fd-map-analytics-selection',{detail:{key:location.key}}));}
         else clearSelection(false);
       }
     }
@@ -708,7 +708,7 @@
       label.textContent = cabin.name.replace(/^(?:الكوخ|كوخ|البيت|بيت)\s+/, '');
       marker.appendChild(label);
       // Pointer gestures are handled once on pointerup; keyboard/assistive clicks have detail=0.
-      marker.addEventListener('click', function (event) { if (event.detail === 0) selectLocation(location); });
+      marker.addEventListener('click', function (event) { if (event.detail === 0) {selectLocation(location);document.dispatchEvent(new CustomEvent('fd-map-analytics-selection',{detail:{key:location.key}}));} });
       plane.appendChild(marker); markers.push(marker);
     });
 

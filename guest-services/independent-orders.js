@@ -63,7 +63,7 @@
       for(const [key,field] of Object.entries(fields))field.value=saved[key];
       renderInvoice();
       fields.cabin?.dispatchEvent(new Event('change'));
-      api.pause();token=String(Date.now())+'-'+Math.random().toString(36).slice(2);history.pushState({...history.state,guestServiceRequest:token},'',location.href);dialog.showModal();dialog.querySelector('.dialog-body').scrollTop=0;dialog.querySelector('h2').focus({preventScroll:true});
+      api.pause();token=String(Date.now())+'-'+Math.random().toString(36).slice(2);history.pushState({...history.state,guestServiceRequest:token},'',location.href);dialog.showModal();dialog.querySelector('.dialog-body').scrollTop=0;dialog.querySelector('h2').focus({preventScroll:true});window.FD_ANALYTICS?.orderStart?.(order.service,venue);
     }
     function message(){return window.FD_GUEST_ORDER_MESSAGE.build(order,{venue,name:fields.name.value,cabin:fields.cabin?.value,number:api.cabins[fields.cabin?.value],notes:fields.notes.value});}
     selection.addEventListener('click',event=>{

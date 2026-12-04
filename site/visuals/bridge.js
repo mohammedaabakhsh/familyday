@@ -16,3 +16,16 @@
  },true);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!location.pathname.includes('chalet-map')&&!location.pathname.includes('resort-map'))navigate('/cabins/');});
 })();
+/* Report only fixed room/map keys to the owning frame; no Google tag is loaded here. */
+(function(){
+ document.addEventListener('fd-map-analytics-selection',function(event){
+  var key=event.detail?.key;
+  if(typeof key==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(key))parent.postMessage({type:'familyday-analytics-point',kind:'map',key:key},location.origin);
+ });
+ document.addEventListener('click',function(event){
+  if(event.button!==0)return;
+  var target=event.target instanceof Element?event.target:null;if(!target)return;
+  var room=target.closest('[data-part],[data-room]'),key=room?.dataset.part||room?.dataset.room;
+  if(typeof key==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(key))parent.postMessage({type:'familyday-analytics-point',kind:'room',key:key},location.origin);
+ },true);
+})();

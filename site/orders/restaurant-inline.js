@@ -1,6 +1,6 @@
 /* Main-site restaurant basket. The original portal owns the shared WhatsApp message format. */
 export function createRestaurantInline({menu,cabins,messageBuilder}){
- const recipient='966537006531';let currentRoot=null;
+ const recipient='966537006531';let currentRoot=null,started=false;
  const products=new Map(),controllers=new WeakMap(),selection=new Map();
  const customer={name:'',cabin:'',notes:''};let activeCategory=0;
  for(const [category,items] of Object.entries(menu))for(const product of items)for(const variant of product.bbq?['لحم','دجاج']:['']){
@@ -65,6 +65,7 @@ export function createRestaurantInline({menu,cabins,messageBuilder}){
   });
   function render(forceFields=false){
    const items=chosen(),sum=items.reduce((n,p)=>n+lineTotal(p),0);
+   if(items.length&&!started){started=true;window.FD_ANALYTICS?.orderStart?.('restaurant','resort');}
    for(const row of rows){const item=selection.get(row.keyFor()),qty=item?.qty||0;row.quantity.querySelector('output').textContent=qty;row.quantity.querySelector('[data-step="-1"]').disabled=!qty;row.quantity.querySelector('[data-step="-1"]').hidden=!qty;row.quantity.querySelector('output').hidden=!qty;row.quantity.querySelector('[data-step="1"]').disabled=qty===99;row.row.classList.toggle('has-selection',!!qty);if(row.cheese){row.cheese.checked=!!item?.cheese;row.cheese.disabled=!qty;row.cheese.parentElement.hidden=!qty;}}
    summary.hidden=!items.length;send.disabled=!items.length;count.textContent='عدد الأصناف: '+items.length;amount.textContent=sum+' ريال';
    // Preserve controls and focus for selected rows while quantities change.
@@ -88,6 +89,6 @@ export function createRestaurantInline({menu,cabins,messageBuilder}){
   });
   controllers.set(root,{render});render();
  }
- function clear(){selection.clear();customer.name='';customer.cabin='';customer.notes='';if(currentRoot){currentRoot.querySelectorAll('.inline-menu-option select').forEach(select=>select.selectedIndex=0);controllers.get(currentRoot)?.render(true);}}
- return {bind,reset:clear,snapshot:()=>({selection:[...selection],customer:{...customer},activeCategory}),restore(saved){if(!saved)return;selection.clear();for(const [key,item] of saved.selection||[])selection.set(key,item);Object.assign(customer,saved.customer);activeCategory=saved.activeCategory||0;if(currentRoot)controllers.get(currentRoot)?.render(true);}};
+ function clear(){started=false;selection.clear();customer.name='';customer.cabin='';customer.notes='';if(currentRoot){currentRoot.querySelectorAll('.inline-menu-option select').forEach(select=>select.selectedIndex=0);controllers.get(currentRoot)?.render(true);}}
+ return {bind,reset:clear,snapshot:()=>({selection:[...selection],customer:{...customer},activeCategory}),restore(saved){if(!saved)return;started=!!saved.selection?.length;selection.clear();for(const [key,item] of saved.selection||[])selection.set(key,item);Object.assign(customer,saved.customer);activeCategory=saved.activeCategory||0;if(currentRoot)controllers.get(currentRoot)?.render(true);}};
 }

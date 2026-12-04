@@ -218,3 +218,7 @@ python scripts/check-order-analytics.py
 ## Analytics report details — v163
 
 [Measurement and owner report setup](../docs/analytics-dashboard-v163.md): catalogue-backed public page titles, fixed Arabic service/venue labels, events queued before leaving for WhatsApp, and allowlisted acquisition codes/origins. Existing draft messages, recipients and order lifecycle are unchanged. The owner’s Google report layout/custom definitions require their account access.
+
+## Visitor journey measurements — v164
+
+[Event definitions, privacy and checks](../docs/visitor-analytics-v164.md) extend GA4 with Arabic entrance, destination/unit/service, request-start, gallery/tour/map, comparison, contact and public outbound-link events. [Ready-to-use source links](../docs/analytics-tracked-links.md) distinguish profile traffic from paid advertising. No customer inputs or message URLs are collected, and no booking, revenue, download or unique-person claims are inferred from clicks. Existing `wa_` counts and request behavior remain. Run the 24-flow analytics, visitor journey, approved-service and cutover checks.

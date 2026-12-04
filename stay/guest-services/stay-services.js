@@ -34,6 +34,7 @@
   for(const key of ['og:title','twitter:title'])document.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]').content=title;
   for(const key of ['description','og:description','twitter:description'])document.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]').content=description;
   $('meta[property="og:url"]').content=new URL(path,location.origin).href;
+  window.FD_ANALYTICS?.pageView(path);
  }
  function snapshot(){return {selected,name:name.value,notes:notes.value};}
  function restore(saved){selected=saved?.selected===true;name.value=typeof saved?.name==='string'?saved.name.slice(0,100):'';notes.value=typeof saved?.notes==='string'?saved.notes.slice(0,1000):'';renderInvoice();}
@@ -50,7 +51,7 @@
   for(const d of [details,request])if(d.open)d.close();
   metadata(which);
   if(which==='details')details.showModal();
-  if(which==='request'){renderInvoice();request.showModal();}
+  if(which==='request'){renderInvoice();request.showModal();if(!embedded)window.FD_ANALYTICS?.orderStart?.('slide','stay');}
   if(which==='home'&&trigger?.isConnected)trigger.focus({preventScroll:true});
  }
  function open(which){

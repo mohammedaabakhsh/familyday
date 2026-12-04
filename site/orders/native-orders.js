@@ -82,13 +82,13 @@ export function createResortOrders({version,services,share,stayService}){
   const {action}=event.data;
   if(action==='focus'){const controls=[...dialog.querySelectorAll('.native-order-header button')];(event.data.edge==='last'?controls.at(-1):controls[0])?.focus();}
   if(action==='ready')command({action:'open',service:active.service,anchor:active.anchor,entry:active.entry,draft:item.draft});
-  if(action==='opened'){item.ready=true;item.title=event.data.title;if(typeof event.data.title==='string'&&event.data.title)title.textContent=event.data.title;clearTimeout(item.timer);loading.hidden=true;error.hidden=true;item.iframe.hidden=false;}
+  if(action==='opened'){if(!item.ready)window.FD_ANALYTICS?.orderStart?.(active.service,active.kind==='chalet'?'chalet':active.kind==='stay'?'stay':'resort');item.ready=true;item.title=event.data.title;if(typeof event.data.title==='string'&&event.data.title)title.textContent=event.data.title;clearTimeout(item.timer);loading.hidden=true;error.hidden=true;item.iframe.hidden=false;}
   if(action==='submitted'){active.submitted=true;if(active.service==='dining')clearDining();}
   if(action==='closed'||action==='submitted')requestClose();
   if(action==='error')failed();
   if(action==='share'&&typeof event.data.path==='string'){
    const u=new URL(event.data.path,location.origin);if(u.origin!==location.origin||!services.some(s=>s.path===u.pathname)&&u.pathname!==active.path&&u.pathname!=='/guest-services/')return;
-   share(u.pathname+u.search+u.hash,document.title);
+   window.FD_ANALYTICS?.activity?.('share');share(u.pathname+u.search+u.hash,document.title);
   }
  });
  return {

@@ -165,7 +165,7 @@
     const extra=requestDialog.querySelector('.arrangement-request-extra');extra.hidden=entry.group!=='seating';
     const addon=entries.get('seating-extra');extra.querySelector('span').textContent=addon?addon.name+' — '+addon.price+' ريال':'';
     render();history.pushState({...history.state,arrangementRequest:true},'',location.href);
-    document.body.classList.add('arrangement-request-open');requestDialog.showModal();requestDialog.querySelector('.arrangement-request-body').scrollTop=0;
+    document.body.classList.add('arrangement-request-open');requestDialog.showModal();requestDialog.querySelector('.arrangement-request-body').scrollTop=0;window.FD_ANALYTICS?.orderStart?.(entry.group,'resort');
   }
   function setupBrowseRequest(){
     requestDialog=node('dialog',undefined,'arrangement-request');requestDialog.setAttribute('aria-labelledby','arrangement-request-title');

@@ -87,6 +87,58 @@ for path,info in [(info.get('portalSharePath'),info) for info in [*order_links.v
  if path:analytics_titles[path]=info['title']+' | '+('شاليه يوم العائلة' if path.startswith('/chalet/') else 'منتجع يوم العائلة')
 analytics_titles['/stay/guest-services/slide/']=SERVICES['stay']['slide']['name']+' | استراحة يوم العائلة'
 (SITE/'analytics-pages.js').write_text('/* Generated from reviewed public page metadata. */\nwindow.FD_ANALYTICS_PAGES=Object.freeze('+json.dumps(analytics_titles,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+');\n')
+# Analytics classification is compiled from public source data, never from guest form fields.
+analytics_contexts={}
+for path in analytics_titles:
+ venue='chalet' if path.startswith('/chalet') else 'stay' if path.startswith('/stay') else 'resort' if path!='/' else ''
+ kind='page'
+ if path=='/':kind='home'
+ elif path in ['/resort/','/stay/','/chalet/']:kind='destination'
+ elif path in ['/resort-map/','/chalet-map/']:kind='map' if path=='/resort-map/' else 'tour'
+ elif path.endswith('-tour/'):kind='tour'
+ elif path.endswith('/compare/'):kind='compare'
+ elif path.endswith('/faq/'):kind='faq'
+ elif path in ['/cabins/','/stay/sections/']:kind='catalog'
+ elif path in ['/services/','/chalet/services/','/guest-services/','/chalet/guest-services/','/stay/guest-services/','/services-guide/','/arrangements/']:kind='services'
+ analytics_contexts[path]={'kind':kind,**({'venue_type':venue} if venue else {})}
+for key,info in order_links.items():
+ for path in analytics_contexts:
+  if path==info['path'] or path.startswith(info['path'].rstrip('/')+'/') or path==info.get('portalSharePath'):
+   analytics_contexts[path]={'kind':'service','venue_type':'resort','service_type':key}
+for key,info in chalet_links.items():
+ for path in [info['path'],info.get('portalSharePath')]:
+  if path:analytics_contexts[path]={'kind':'service','venue_type':'chalet','service_type':key}
+for path in ['/stay/services/','/stay/guest-services/slide/']:analytics_contexts[path]={'kind':'service','venue_type':'stay','service_type':'slide'}
+analytics_units={}
+for unit in CATALOG['units']:
+ tour=unit.get('tour') or ''
+ tour_path=tour.split('?')[0] if tour.startswith('/') else ''
+ analytics_units[str(unit['id'])]={'name':unit['name'],'venue_type':unit['venue'],'path':unit['path'],'tour_path':tour_path,'images':len(unit['images']),'sections':[section['title'] for section in unit['sections']]}
+ analytics_contexts[unit['path']]={'kind':'unit','venue_type':unit['venue'],'unit_id':unit['id']}
+analytics_externals={}
+def add_analytics_external(url,action,**extra):
+ if url and url.startswith('https://'):analytics_externals[url.split('?')[0].split('#')[0]]={'action':action,**extra}
+for venue,data in CATALOG['venues'].items():
+ add_analytics_external(data.get('map'),'directions',venue_type=venue)
+ for url in data.get('social',[]):add_analytics_external(url,'social',network='instagram' if 'instagram.com/' in url else 'snapchat' if 'snapchat.com/' in url else 'tiktok')
+for contacts in [CATALOG['source']['resortContact'],*COPY.get('venueContacts',{}).values()]:
+ for key,url in contacts.items():
+  action={'booking':'booking','iphone':'ios_store','android':'android_store','review':'reviews'}.get(key)
+  if action:add_analytics_external(url,action)
+add_analytics_external(COPY.get('resortReviews',{}).get('url'),'reviews')
+analytics_faqs={}
+for venue,data in COPY['faqs'].items():
+ for group in data['groups']:
+  for item in group['items']:analytics_faqs[venue+':'+item['id']]=item.get('question') or item['sources'][0]
+analytics_rooms={}
+for module in sorted((SITE/'visuals/assets').glob('*-tour.js')):
+ rooms=dict(re.findall(r"\{id:'([^']+)',\s*ar:'([^']+)'",module.read_text()))
+ if rooms:analytics_rooms['/'+module.stem+'/']=rooms
+chalet_map=(SITE/'visuals/assets/chalet-map.js').read_text()
+analytics_rooms['/chalet-map/']=dict(re.findall(r'"key":\s*"([^"]+)",\s*"name":\s*"([^"]+)"',chalet_map))
+map_keys={key:int(unit_id) for key,unit_id in re.findall(r"key:\s*'([^']+)'[^}]*?cabinId:\s*(\d+)",(SITE/'visuals/assets/resort-map-data.js').read_text())}
+analytics_catalog={'pages':analytics_contexts,'units':analytics_units,'externals':analytics_externals,'faqs':analytics_faqs,'menuCategories':list(SERVICES['guest']['menu']),'rooms':analytics_rooms,'mapKeys':map_keys}
+with (SITE/'analytics-pages.js').open('a') as output:output.write('window.FD_ANALYTICS_CATALOG=Object.freeze('+json.dumps(analytics_catalog,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+');\n')
 CABIN_SHARE_PATHS={u['path'] for u in CATALOG['units'] if u['venue']=='resort' and u['path'].startswith('/cabins/') and u['path']!='/cabins/shared-garden/'}
 STRUCTURED=json.loads((SITE/'structured-data.json').read_text())
 for venue,faq in COPY['faqs'].items():
@@ -214,5 +266,5 @@ print(json.dumps({'nativePages':len(native),'protectedPortals':len(PORTALS),'pre
 # Shared measurement assets used by the native guide and independent visual documents.
 for visual in (SITE/'visuals').rglob('index.html'):
  text=visual.read_text()
- text=re.sub(r'((?:/js/specification-measurements\.js|/css/specification-measurements\.css|/site/visuals/assets/resort-data\.js|/site/visuals/bridge\.js|/site/visuals/assets/(?:chalet-map|resort-map-data|[a-z]+-tour)\.js)\?v=)[^"\s]+',lambda m:m[1]+VERSION,text)
+ text=re.sub(r'((?:/js/specification-measurements\.js|/css/specification-measurements\.css|/site/visuals/assets/resort-data\.js|/site/visuals/bridge\.js|/site/visuals/assets/(?:chalet-map|resort-map(?:-data)?|[a-z]+-tour)\.js)\?v=)[^"\s]+',lambda m:m[1]+VERSION,text)
  visual.write_text(text)

@@ -74,6 +74,7 @@ export function createResortViews(context) {
       (button) =>
         (button.onclick = () => {
           select(button.dataset.serviceGroup);
+          if (button.dataset.serviceGroup === '0') window.FD_ANALYTICS?.serviceView?.('restaurant', 'resort');
           root.scrollTop = 0;
           saveView();
         }),

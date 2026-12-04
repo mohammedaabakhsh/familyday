@@ -1,7 +1,7 @@
-import { createResortViews } from './venues/resort.js?v=20261204-analytics-details-v163';
-import { createChaletViews } from './venues/chalet.js?v=20261204-analytics-details-v163';
-import { createStayViews } from './venues/stay.js?v=20261204-analytics-details-v163';
-import { createSharedViews } from './shared/views.js?v=20261204-analytics-details-v163';
+import { createResortViews } from './venues/resort.js?v=20261204-visitor-journey-v164';
+import { createChaletViews } from './venues/chalet.js?v=20261204-visitor-journey-v164';
+import { createStayViews } from './venues/stay.js?v=20261204-visitor-journey-v164';
+import { createSharedViews } from './shared/views.js?v=20261204-visitor-journey-v164';
 // Published guide. Original page URLs are preserved; ordering documents remain independent.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) =>
@@ -59,9 +59,9 @@ const icon = (n, cl = '') =>
   `<svg class="icon ${cl}" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.spark}</svg>`;
 const ROOT = '/',
   ASSETS = '/site/',
-  VERSION = '20261204-analytics-details-v163';
-import '../js/specification-measurements.js?v=20261204-analytics-details-v163';
-import '../js/order-visit.js?v=20261204-analytics-details-v163';
+  VERSION = '20261204-visitor-journey-v164';
+import '../js/specification-measurements.js?v=20261204-visitor-journey-v164';
+import '../js/order-visit.js?v=20261204-visitor-journey-v164';
 const main = $('#main'),
   viewer = $('#viewer');
 let resortOrders = null,
@@ -529,6 +529,7 @@ function render() {
   renderMain();
   restoreView();
   window.FD_ANALYTICS?.pageView(route.path);
+  if ($('#resort-service-directory')?.dataset.serviceGroup === '0') window.FD_ANALYTICS?.serviceView?.('restaurant', 'resort');
 }
 function shell() {
   const entry = route.type === 'destinations',
@@ -1030,6 +1031,7 @@ function showViewer(title, html) {
 function showPhotos(images, labels, title, index = 0) {
   modalPhotos = { images, labels, title, index };
   showViewer(title, lightboxMarkup());
+  window.FD_ANALYTICS?.activity?.('gallery_open');
   upgradeLightboxImage();
 }
 function lightboxMarkup() {
@@ -1057,7 +1059,9 @@ function upgradeLightboxImage() {
 function changePhoto(i) {
   const u = currentUnit();
   if (!u) return;
+  const previousPhoto = photoIndex;
   photoIndex = (i + u.images.length) % u.images.length;
+  if (photoIndex !== previousPhoto) window.FD_ANALYTICS?.activity?.('photo_view', {unitId: u.id, index: photoIndex + 1});
   $('#gallery-image').src = u.images[photoIndex];
   $('#gallery-image').alt = u.labels[photoIndex] || u.name;
   $('#gallery-label').textContent = u.labels[photoIndex] || u.name;
@@ -1127,7 +1131,7 @@ document.addEventListener('click', async (e) => {
   if (b.hasAttribute('data-compare-couples')) {
     const paths = ['/cabins/dome-1/', '/cabins/dome-2/', '/cabins/pyramid/'];
     compare.clear();
-    unitsFor('resort').filter(u => paths.includes(u.path)).forEach(u => compare.add(u.id));
+    unitsFor('resort').filter(u => paths.includes(u.path)).forEach(u => { compare.add(u.id); window.FD_ANALYTICS?.activity?.('compare_add', {unitId: u.id}); });
     renderMain();
     $('[data-compare-couples]')?.focus({ preventScroll: true });
     saveView();
@@ -1144,6 +1148,7 @@ document.addEventListener('click', async (e) => {
       compare.add(id);
     }
     const selected = compare.has(id);
+    if (selected) window.FD_ANALYTICS?.activity?.('compare_add', {unitId: id});
     b.setAttribute('aria-pressed', String(selected));
     b.setAttribute(
       'aria-label',
@@ -1190,15 +1195,18 @@ document.addEventListener('click', async (e) => {
     modalPhotos.index =
       (modalPhotos.index + Number(b.dataset.modalPhoto) + modalPhotos.images.length) %
       modalPhotos.images.length;
+    window.FD_ANALYTICS?.activity?.('photo_view', {index: modalPhotos.index + 1});
     $('#viewer-body').innerHTML = lightboxMarkup();
     upgradeLightboxImage();
   }
   if (b.hasAttribute('data-close')) viewer.close();
-  if (b.hasAttribute('data-virtual'))
+  if (b.hasAttribute('data-virtual')) {
+    window.FD_ANALYTICS?.activity?.('virtual');
     showViewer(
       'جولة ثلاثية الأبعاد للحديقة',
       `<iframe src="${safe(b.dataset.virtual)}" title="جولة الحديقة المشتركة" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>`,
     );
+  }
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
@@ -1211,6 +1219,7 @@ document.addEventListener('change', (e) => {
         return;
       }
       compare.add(id);
+      window.FD_ANALYTICS?.activity?.('compare_add', {unitId: id});
     } else compare.delete(id);
     if (route.type === 'compare') {
       renderMain();
@@ -1229,6 +1238,7 @@ document.addEventListener('keydown', (e) => {
     modalPhotos.index =
       (modalPhotos.index + (e.key === 'ArrowLeft' ? 1 : -1) + modalPhotos.images.length) %
       modalPhotos.images.length;
+    window.FD_ANALYTICS?.activity?.('photo_view', {index: modalPhotos.index + 1});
     $('#viewer-body').innerHTML = lightboxMarkup();
     upgradeLightboxImage();
   } else if (
@@ -1270,6 +1280,11 @@ window.addEventListener('popstate', () => {
 window.addEventListener('message', (e) => {
   const frame = $('#tour-frame');
   if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
+  if (e.data?.type === 'familyday-analytics-point') {
+    if (e.data.kind === 'room') window.FD_ANALYTICS?.activity?.('tour_point', {key: e.data.key});
+    if (e.data.kind === 'map') window.FD_ANALYTICS?.activity?.('map_point', {key: e.data.key});
+    return;
+  }
   if (
     e.data?.type === 'familyday-preview-navigate' &&
     typeof e.data.path === 'string' &&
@@ -1279,11 +1294,13 @@ window.addEventListener('message', (e) => {
   if (
     e.data?.type === 'familyday-preview-virtual' &&
     e.data.url === 'https://my.matterport.com/show/?m=S7Z2CF9tdwm'
-  )
+  ) {
+    window.FD_ANALYTICS?.activity?.('virtual');
     showViewer(
       'جولة ثلاثية الأبعاد للحديقة',
       `<iframe src="${safe(e.data.url)}" title="جولة الحديقة المشتركة" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>`,
     );
+  }
   if (e.data?.type === 'familyday-preview-map-selection' && route.type === 'map') {
     const u = new URL(location.href);
     if (e.data.cabinId) u.searchParams.set('cabin', String(e.data.cabinId));

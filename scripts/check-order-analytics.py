@@ -106,6 +106,8 @@ with sync_playwright() as p:
     assert analytics_events(page)==[],('counted before submission',venue,key,mode)
     if not baseline:
      for frame in page.frames[1:]:assert not frame.evaluate("!!window.dataLayer || !!document.getElementById('familyday-google-tag')")
+     starts=page.evaluate("dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event'&&a[1].startsWith('بدء_طلب_'))")
+     assert len(starts)==1 and starts[0][2]['service_type']==key and starts[0][2]['venue_type']==venue,('request start mismatch',venue,key,mode,starts)
     send.click();assert page.evaluate('__opened.length')==0
     assert analytics_events(page)==[],('invalid form counted',venue,key,mode)
     identity(scope,prefix);send.click();page.wait_for_function('__opened.length===1')
@@ -117,7 +119,7 @@ with sync_playwright() as p:
      assert events[0][1]=='wa_'+venue+'_'+key,(case,events)
      payload=events[0][2]
      assert payload['service_type']==key and payload['venue_type']==venue
-     assert set(payload)=={'send_to','page_location','page_title','page_referrer','service_type','venue_type','service_name','venue_name','transport_type'}
+     assert set(payload)=={'send_to','page_location','page_title','page_referrer','service_type','venue_type','service_name','venue_name','transport_type','page_kind','content_group'}
      assert payload['service_name'] and payload['venue_name'] and payload['transport_type']=='beacon'
      assert payload['page_title']!='يوم العائلة',('page title was not classified',case,payload)
      assert page.evaluate('__eventsAtOpen')==[1],('event queued after leaving for WhatsApp',case)

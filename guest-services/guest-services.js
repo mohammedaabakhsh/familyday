@@ -46,6 +46,7 @@
       var node=item.node,attr=node.tagName==='LINK'?'href':'content',name=node.getAttribute('property')||node.getAttribute('name');
       node.setAttribute(attr,!key?item.value:attr==='href'||name==='og:url'?new URL(path,location.origin).href:name==='og:title'||name==='twitter:title'?title:description);
     });
+    window.FD_ANALYTICS?.pageView(path);
   }
   var cabins;
   var state = {name:'', cabin:'', notes:'', restaurantNotes:'', quantities:{}, hospitality:{}, water:null, games:'', menu:{}, removed:{}};
