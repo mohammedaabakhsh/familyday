@@ -243,8 +243,8 @@
     parts.push('');
     parts.push('إجمالي الطلب: '+chosen.reduce((sum,e)=>sum+e.total,0)+' ريال');if(state.notes.trim())parts.push('','ملاحظات: '+state.notes.trim());
     // Open a text draft only; the guest reviews and sends it from WhatsApp.
-    window.open('https://wa.me/966537009217?text='+encodeURIComponent(parts.join('\n')),'_blank','noopener,noreferrer');
     window.FD_ANALYTICS?.orderOpen(group,'resort');
+    window.open('https://wa.me/966537009217?text='+encodeURIComponent(parts.join('\n')),'_blank','noopener,noreferrer');
     return true;
   }
   form.addEventListener('submit',event=>{if(submitOrder(event)===true&&browseOrders){requestDrafts.delete(requestEntry.key);requestSubmitted=true;closeRequest();}});

@@ -78,6 +78,15 @@ for key,path in CONFIG.get('chaletPortalShareSections',{}).items():
 (SITE/'orders/service-links.json').write_text(json.dumps({'services':order_links,'chaletServices':chalet_links},ensure_ascii=False,indent=2)+'\n')
 
 SHARES=json.loads((SITE/'share-metadata.json').read_text())
+# Reviewed public page titles only: never infer analytics labels from a URL query or customer input.
+analytics_titles={path:info['title'] for path,info in SHARES.items()}
+for path,brand in [('/guest-services/','منتجع يوم العائلة'),('/chalet/guest-services/','شاليه يوم العائلة'),('/stay/guest-services/','استراحة يوم العائلة')]:
+ analytics_titles[path]='خدمات إقامتك | '+brand
+analytics_titles['/services-guide/']='التنسيقات والجلسات | منتجع يوم العائلة'
+for path,info in [(info.get('portalSharePath'),info) for info in [*order_links.values(),*chalet_links.values()]]:
+ if path:analytics_titles[path]=info['title']+' | '+('شاليه يوم العائلة' if path.startswith('/chalet/') else 'منتجع يوم العائلة')
+analytics_titles['/stay/guest-services/slide/']=SERVICES['stay']['slide']['name']+' | استراحة يوم العائلة'
+(SITE/'analytics-pages.js').write_text('/* Generated from reviewed public page metadata. */\nwindow.FD_ANALYTICS_PAGES=Object.freeze('+json.dumps(analytics_titles,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+');\n')
 CABIN_SHARE_PATHS={u['path'] for u in CATALOG['units'] if u['venue']=='resort' and u['path'].startswith('/cabins/') and u['path']!='/cabins/shared-garden/'}
 STRUCTURED=json.loads((SITE/'structured-data.json').read_text())
 for venue,faq in COPY['faqs'].items():

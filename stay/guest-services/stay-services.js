@@ -74,8 +74,8 @@
  }
  $('#stay-order').addEventListener('submit',event=>{
   event.preventDefault();if(!selected||!name.value.trim()){name.setCustomValidity(name.value.trim()?'':'يرجى إدخال الاسم');name.reportValidity();return;}
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');
   window.FD_ANALYTICS?.orderOpen('slide','stay');
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message()),'_blank','noopener,noreferrer');
   selected=false;name.value='';notes.value='';renderInvoice();
   if(embedded)post('submitted');else{view('home');history.go(-2);}
  });

@@ -13,7 +13,7 @@ HOOKS=['site/orders/restaurant-inline.js','guest-services/guest-services.js','gu
 args=argparse.ArgumentParser();args.add_argument('--compare-ref');args.add_argument('--output',default='/tmp/familyday-order-analytics-checks.json');opts=args.parse_args()
 old={path:subprocess.check_output(['git','show',opts.compare_ref+':'+path],cwd=ROOT) for path in HOOKS} if opts.compare_ref else {}
 NAME='PRIVATE_NAME_analytics_check';NOTE='PRIVATE_NOTE_analytics_check'
-INIT="window.open=(url)=>{top.__opened.push(url);return null};if(parent===window)window.__opened=[];"
+INIT="window.open=(url)=>{top.__opened.push(url);top.__eventsAtOpen.push((top.dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event'&&a[1].startsWith('wa_')).length);return null};if(parent===window){window.__opened=[];window.__eventsAtOpen=[];}"
 
 def analytics_events(page):
  return page.evaluate("(window.dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event'&&a[1].startsWith('wa_'))")
@@ -117,7 +117,10 @@ with sync_playwright() as p:
      assert events[0][1]=='wa_'+venue+'_'+key,(case,events)
      payload=events[0][2]
      assert payload['service_type']==key and payload['venue_type']==venue
-     assert set(payload)=={'send_to','page_location','page_title','page_referrer','service_type','venue_type'}
+     assert set(payload)=={'send_to','page_location','page_title','page_referrer','service_type','venue_type','service_name','venue_name','transport_type'}
+     assert payload['service_name'] and payload['venue_name'] and payload['transport_type']=='beacon'
+     assert payload['page_title']!='يوم العائلة',('page title was not classified',case,payload)
+     assert page.evaluate('__eventsAtOpen')==[1],('event queued after leaving for WhatsApp',case)
      all_data=page.evaluate('JSON.stringify(window.dataLayer)')
      assert all(x not in all_data for x in [NAME,NOTE,'wa.me','text=','PRIVATE_QUERY'])
      assert '?' not in payload['page_location'] and '#' not in payload['page_location']
@@ -141,12 +144,32 @@ with sync_playwright() as p:
  assert defaults[1]['send_page_view'] is False
  page.locator('.bottom-nav a[href="/services/"]').click();page.locator('.service-categories').wait_for()
  assert len(views())==2
+ assert views()[1][2]['page_title']=='خدمات منتجع يوم العائلة'
  assert page.evaluate("dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='set').at(-1)[1].page_location")==BASE+'/services/'
+ assert 'PRIVATE_' not in page.evaluate('JSON.stringify(dataLayer)')
+ # Public catalogue titles stay useful without leaking browser titles or unknown URL paths.
+ page.evaluate("document.title='PRIVATE_TITLE_CUSTOMER';FD_ANALYTICS.pageView('/cabins/panoramic/?name=PRIVATE_QUERY#PRIVATE_FRAGMENT')")
+ assert views()[-1][2]['page_title']=='البيت البانورامي | منتجع يوم العائلة'
+ page.evaluate("FD_ANALYTICS.pageView('/PRIVATE_CUSTOMER_PATH/')")
+ assert views()[-1][2]['page_location']==BASE+'/'
  assert 'PRIVATE_' not in page.evaluate('JSON.stringify(dataLayer)')
  # Unknown service strings must never enter the analytics queue.
  before=page.evaluate('dataLayer.length');assert page.evaluate("FD_ANALYTICS.orderOpen('PRIVATE_NAME_bad','resort')") is False
  assert page.evaluate('dataLayer.length')==before
  context.close()
+ # Attribution accepts only known public source/medium codes, never arbitrary UTM or referrer content.
+ for suffix,referrer,expected in [
+  ('?utm_source=instagram&utm_medium=paid_social&name=PRIVATE_QUERY','https://www.instagram.com/PRIVATE_PATH?name=PRIVATE_REFERRER',True),
+  ('?utm_source=PRIVATE_CUSTOMER&utm_medium=PRIVATE_MEDIUM','https://private.example/PRIVATE_PATH',False),
+ ]:
+  c=browser.new_context();c.route('**/*',lambda r:route_fixture(r));page=c.new_page()
+  page.goto(BASE+'/menu/'+suffix,referer=referrer);page.wait_for_function('!!window.FD_ANALYTICS')
+  data=page.evaluate('dataLayer.map(a=>Array.from(a))');config=next(a[2] for a in data if a[0]=='config')
+  assert ('campaign_source' in config)==expected
+  assert config['page_referrer']==('https://www.instagram.com/' if expected else '')
+  if expected:assert config['campaign_source']=='instagram' and config['campaign_medium']=='paid_social'
+  assert 'PRIVATE_' not in json.dumps(data,default=str)
+  c.close()
  # Blocked Google scripts, or a throwing tracker, must not prevent the draft opening.
  for broken in ['blocked','throwing']:
   context=browser.new_context(viewport={'width':390,'height':844});context.route('**/*',lambda r:route_fixture(r,blocked=True));context.add_init_script(INIT)

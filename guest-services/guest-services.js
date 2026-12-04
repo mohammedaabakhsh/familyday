@@ -375,9 +375,9 @@
     }
 
     // Prepare a draft only. Opening WhatsApp does not send or confirm the order.
-    window.open('https://wa.me/'+(directService ? orderCopy[directService].phone : restaurant ? '966537006531' : '966556156693')+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     var trackingServices=directService?[directService]:restaurant?['restaurant']:[...new Set(lines.map(function(line){return line.group;}))];
     trackingServices.forEach(function(service){window.FD_ANALYTICS?.orderOpen(service,isChalet?'chalet':'resort');});
+    window.open('https://wa.me/'+(directService ? orderCopy[directService].phone : restaurant ? '966537006531' : '966556156693')+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
     resetOrderDetails();
     return true;
   }
