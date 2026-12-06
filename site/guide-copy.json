@@ -859,10 +859,10 @@
   "stayService": {
     "id": "large-slide",
     "name": "الزحليقة الهوائية الكبيرة",
-    "description": "متاحة في القسم الثاني – الدور العلوي",
+    "description": "متوفرة في القسم الثاني",
     "cardIntro": "زحليقة هوائية كبيرة في القسم الثاني",
     "price": 450,
-    "location": "القسم الثاني – الدور العلوي",
+    "location": "القسم الثاني",
     "image": "/imgs/sec2_3-enhanced-20261122.webp?v=20261002b",
     "dimensions": [
       1254,
