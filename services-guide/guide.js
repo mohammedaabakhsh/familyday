@@ -90,7 +90,7 @@
     const seating=serviceLinks.seating;
     const seatingAdvance=seating?.advanceNote?'<p class="coordination-order-note">'+escape(seating.advanceNote)+'</p>':'';
     const seatingContact=contactMarkup('seating',seating?.help,'تواصل معنا لاختيار الجلسة المناسبة لك');
-    html += section('seating',data.seating.name,seating?.intro||'جلسات نجهّزها لك في المساحة الخارجية الخاصة بالكوخ', seatingAdvance+'<div class="photo-grid package-grid">' + data.seating.sessions.map((s,i) => serviceCard({id:'session-'+(i+1),title:s.name,price:s.price,photos:[s.img],imageAlt:s.name,className:'photo-card',capacity:s.persons,label:'تفاصيل الجلسة',body:'<p class="session-description">' + escape(s.desc) + '</p>'})).join('') + '</div>' + seatingContact,true);
+    html += section('seating',data.seating.name,seating?.intro||'جلسات نجهّزها لك في المساحة الخارجية الخاصة بالكوخ', seatingAdvance+'<div class="photo-grid package-grid">' + data.seating.sessions.map((s,i) => serviceCard({id:'session-'+(i+1),title:s.name.replace(/ لـ\d+ .+$/, ''),price:s.price,photos:[s.img],imageAlt:s.name,className:'photo-card',capacity:s.persons.replace(/^لشخصين$/, 'شخصان').replace(/شخصًا$/, 'شخصا'),label:'تفاصيل الجلسة',body:'<p class="session-description">' + escape(s.desc) + '</p>'})).join('') + '</div>' + seatingContact,true);
     html += diningSection;
     const cinema=catalog.guest.cinema, cinemaMedia=serviceLinks.cinema;
     const cinemaPhoto=cinemaMedia?.image?'<div class="dining-shared-photo cinema-shared-photo">'+FD_GUIDE_GALLERY.markup([cinemaMedia.image],cinema.title,cinema.title)+'</div>':'';

@@ -357,3 +357,6 @@ body:not(.resort-order-embedded) .contents :is(.tile-description,.tile-action){f
  body:not(.resort-order-embedded)[data-guide-tone] .section-heading--titled{padding:14px}
  body:not(.resort-order-embedded) .contents .tile-title{font-size:16px}
 }
+
+#seating .seating-collapsed-main{flex-direction:column;align-items:flex-start;gap:5px}
+#seating .seating-capacity-badge{white-space:nowrap}
