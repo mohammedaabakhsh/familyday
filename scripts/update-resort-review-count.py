@@ -5,14 +5,20 @@ from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import argparse
+import gzip
 import json
 import os
 import re
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / 'docs/review-rating-source-v151.json'
 MAX_BYTES = 8 * 1024 * 1024
+
+
+class BinaryPlaceResponse(ValueError):
+    """Maps returned a binary preview rather than public JSON."""
 
 
 class PlaceLinkParser(HTMLParser):
@@ -30,15 +36,26 @@ def get_text(url):
     request = Request(url, headers={
         'User-Agent': 'Mozilla/5.0',
         'Accept-Language': 'ar',
+        'Accept': 'application/json' if urlsplit(url).path == '/maps/preview/place' else 'text/html',
+        'Accept-Encoding': 'gzip',
         'Cache-Control': 'no-cache',
     })
     with urlopen(request, timeout=30) as response:
         if response.status != 200 or urlsplit(response.url).hostname != 'www.google.com':
             raise ValueError('Google Maps did not return the expected public place response')
-        body = response.read(MAX_BYTES + 1)
+        encoding = response.headers.get('Content-Encoding', 'identity').strip().lower()
+        if encoding == 'gzip':
+            with gzip.GzipFile(fileobj=response) as stream:
+                body = stream.read(MAX_BYTES + 1)
+        elif encoding == 'identity':
+            body = response.read(MAX_BYTES + 1)
+        else:
+            raise ValueError(f'Unsupported Google Maps response encoding: {encoding}')
     if len(body) > MAX_BYTES:
         raise ValueError('Google Maps response exceeded the expected size')
-    return body.decode('utf-8')
+    if response.headers.get('Content-Type', '').split(';')[0].lower() == 'application/octet-stream':
+        raise BinaryPlaceResponse('Google Maps returned binary data instead of a text response')
+    return body.decode('utf-8-sig')
 
 
 def string_values(value):
@@ -79,6 +96,17 @@ def fetch_review_count(source, reference, fetch=get_text):
     if parse_qs(parsed.query).get('q') != ['place_id:' + reference['placeId']]:
         raise ValueError('Review source does not reference the verified resort place')
     document_url = urlunsplit(parsed._replace(fragment=''))
+    # A new document supplies a fresh preview link. Never retry a failed identity check.
+    for attempt in range(4):
+        try:
+            return read_place(document_url, reference, fetch)
+        except BinaryPlaceResponse:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def read_place(document_url, reference, fetch):
     parser = PlaceLinkParser()
     parser.feed(fetch(document_url))
     if not parser.links:

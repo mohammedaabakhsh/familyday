@@ -1,5 +1,8 @@
 from datetime import datetime, timezone
+import gzip
 import importlib.util
+from io import BytesIO
+from unittest.mock import patch
 import json
 from pathlib import Path
 import tempfile
@@ -25,6 +28,31 @@ def place_response(count=1737, place_id=None, phone=None):
     return ")]}'\n" + json.dumps(response)
 
 
+class MapsResponseTests(unittest.TestCase):
+    def read(self, data, encoding=None):
+        response = BytesIO(data)
+        response.status = 200
+        response.url = SOURCE
+        response.headers = {'Content-Encoding': encoding} if encoding else {}
+        with patch.object(updater, 'urlopen', return_value=response):
+            return updater.get_text(SOURCE)
+
+    def test_plain_and_compressed_arabic(self):
+        text = 'يوم العائلة'
+        self.assertEqual(self.read(text.encode()), text)
+        self.assertEqual(self.read(gzip.compress(text.encode()), 'gzip'), text)
+
+    def test_reject_invalid_responses(self):
+        with self.assertRaises(ValueError):
+            self.read(b'bad', 'unknown')
+        with self.assertRaises(ValueError):
+            self.read(bytes([0, 157]))
+        with self.assertRaises(OSError):
+            self.read(b'bad', 'gzip')
+        with patch.object(updater, 'MAX_BYTES', 50), self.assertRaises(ValueError):
+            self.read(gzip.compress(b'a' * 51), 'gzip')
+
+
 class ReviewCountUpdateTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
@@ -43,6 +71,29 @@ class ReviewCountUpdateTests(unittest.TestCase):
         if '/maps/preview/place?' in url:
             return place_response()
         return '<link rel="preload" href="/maps/preview/place?authuser=0&amp;hl=ar&amp;pb=public-place">'
+
+    @patch.object(updater.time, 'sleep')
+    def test_binary_response_retries_with_fresh_document(self, sleep):
+        page = self.fetch(SOURCE)
+        binary = BytesIO(bytes([1, 157, 64, 40]))
+        binary.status = 200
+        binary.url = 'https://www.google.com/maps/preview/place'
+        binary.headers = {'Content-Type': 'application/octet-stream'}
+        with patch.object(updater, 'urlopen', return_value=binary):
+            with self.assertRaises(updater.BinaryPlaceResponse) as caught:
+                updater.get_text(binary.url)
+        with patch.object(updater, 'get_text', side_effect=[
+            page, caught.exception, page, place_response()
+        ]) as fetch:
+            self.assertEqual(updater.fetch_review_count(SOURCE, REFERENCE, fetch), 1737)
+            self.assertEqual(fetch.call_args_list[2].args, (SOURCE,))
+        sleep.assert_called_once_with(1)
+        before = self.path.read_bytes()
+        with patch.object(updater, 'get_text', side_effect=caught.exception) as fetch:
+            with self.assertRaises(updater.BinaryPlaceResponse):
+                updater.refresh(self.path, now=NOW, fetch=fetch)
+            self.assertEqual(fetch.call_count, 4)
+        self.assertEqual(self.path.read_bytes(), before)
 
     def test_verified_increase_updates_count_and_check_time_only(self):
         result = updater.refresh(self.path, now=NOW, fetch=self.fetch)
